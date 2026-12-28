@@ -1,0 +1,4 @@
+__pycache__/
+.DS_Store
+tmr_ros1/
+simulations/robot-cell/source/plan.json
