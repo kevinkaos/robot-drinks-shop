@@ -1,4 +1,4 @@
-"""Plan one tea and one coffee with the real TM5-900, check every move, and write ../data.js.
+"""Plan one tea, one coffee and clearing a forgotten drink with the real TM5-900, check every move, and write ../data.js.
 
 Checked in MuJoCo at every sample: joint limits, joint speed, collisions with the
 machines and lockers, and how close the arm gets to anything.
@@ -245,6 +245,20 @@ def deliver(made, slot, home):
     r.step('home', 'Back to the start', 'The arm turns back the way it came, so its cables unwind, and waits for the next order.'); r.move(back, False, False, TRAYS); return r
 
 
+def clear(slot, home):
+    """Take a forgotten drink back out of one locker, drop it in the return bin and go back to the start."""
+    r = Run(home); G = lambda who, hold: r.wait("arm", GRIP, who, hold); (p, u), up = cell.locker(slot), np.array([0, 0, .012]); pre = p - u * .19 + up
+    there = swing(*pose(home), *CLEAR, home); turn = there and swing(*pose(there[-1]), pre, u, there[-1]); into = turn and line(pre, p + up, u, turn[-1]); down = into and line(p + up, p, u, into[-1], 5)
+    if not down: raise SystemExit("cannot reach into the locker")
+    r.step("take", "Take the forgotten drink", "Nobody collected it in time. The arm reaches into the locker from behind."); r.move(there + turn[1:] + into[1:] + down[1:], False, False, TRAYS); G("Gripper closes", True)
+    back = swing(pre, u, *CLEAR, into[0], turn=1); over = back and swing(*pose(back[-1]), *DROP, back[-1], turn=1)
+    if not over: raise SystemExit("cannot reach the return bin")
+    r.step("bin", "Drop it in the return bin", "The bin stands beside the staff door. The technician empties it at the next visit."); r.move(down[::-1] + into[::-1][1:] + back[1:] + over[1:], False, True, TRAYS); G("Gripper opens", False)
+    end = swing(*CLEAR, *pose(home), back[-1], turn=1)
+    if end is None or np.abs(end[-1] - home).max() > 0.02: raise SystemExit("the arm does not unwind to its start pose")
+    end[-1] = home; r.step("home", "Back to the start", "The locker is free again."); r.move(over[::-1] + end[1:], False, False, TRAYS); return r
+
+
 def candidates(p, u):
     """All distinct ways the arm can hold the start pose, best joint margin first."""
     found = []; a = np.arctan2(p[1], p[0])
@@ -266,6 +280,7 @@ def cost(runs):
 
 # a clear spot between the sealer and the lockers: the cup rises or drops here, away from both
 CLEAR = (np.array([0.30, -0.30, cell.STATIONS["seal"][2] + cell.CUP_H / 2 + 0.012]), np.array([1.0, -1.0, 0]) / np.sqrt(2))
+DROP = (np.array([0.52, -0.42, 1.06]), np.array([0.52, -0.42, 0]) / np.hypot(0.52, 0.42))      # above the return bin, cup centre
 SLOTS = range(len(cell.LOCKER_X) * len(cell.LOCKER_Z))
 
 
@@ -303,6 +318,9 @@ if __name__ == "__main__":
     print(len(jobs), "start poses tried, rejected:", seen)
     if best is None: raise SystemExit("no workable plan")
     _, (FLIP, home), out = best; print("flip", FLIP, "start pose", home.round(2))
+    ends = [clear(s, home) for s in SLOTS]
+    if cost(ends) is None: raise SystemExit("clearing a locker comes too close to a joint limit or a machine")
+    out["clear"] = {"steps": [], "lock": [r.steps for r in ends]}
     for kind, D in out.items():
         a = report(kind, D["steps"]); ends = [report(f"{kind} locker {i + 1}", e) for i, e in enumerate(D["lock"])]
         print(kind, "total", [round(a + e, 1) for e in ends], "s, by locker")

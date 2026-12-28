@@ -5,17 +5,17 @@ Budget: NT$3 million for one store. Last updated 28 December 2026.
 
 ## The short answer
 
-**It can be done for NT$3 million, but only with a low-cost imported robot or a rented one, and only at a site that sells well over 125 cups a day.** I'd rent the robot for the first 3 to 6 months. Buying it leaves too little cash for a slow start.
+**It can be done for NT$3 million, but only with a low-cost imported robot or a rented one, and only at a site that sells well over 130 cups a day.** I'd rent the robot for the first 3 to 6 months. Buying it leaves too little cash for a slow start.
 
 | | Buy the robot | Rent the robot |
 |---|---|---|
-| Startup cost | NT$2.62 million | NT$1.19 million |
-| Left from NT$3 million | NT$0.38 million | NT$1.81 million |
-| Fixed costs a month | NT$135,000 | NT$187,000 |
-| Break-even | about 125 cups a day | about 175 cups a day |
-| Profit at 200 cups a day | about NT$83,000 a month | about NT$30,000 a month |
+| Startup cost | NT$2.76 million | NT$1.33 million |
+| Left from NT$3 million | NT$0.24 million | NT$1.67 million |
+| Fixed costs a month | NT$139,000 | NT$191,000 |
+| Break-even | about 130 cups a day | about 178 cups a day |
+| Profit at 200 cups a day | about NT$76,000 a month | about NT$23,000 a month |
 
-These are planning estimates, not quotes. They need one refill to last about 180 cups, and the machines picked so far manage about 80: see [Recipes](docs/9-recipes.md). The rental price is a US figure, because no Taiwan price was found. The average bubble tea shop in Taiwan sells about 190 cups a day at the same price. The shop simulation shows slightly lower profit, because it also counts customers lost to breakdowns and long lines.
+These are planning estimates, not quotes. The robot's price has to include its machines: bought one by one, they come to about NT$1.8 million with the arm. See [Costs](docs/14-costs.md). The rental price is a US figure, because no Taiwan price was found. The average bubble tea shop in Taiwan sells about 190 cups a day at the same price. The shop simulation shows lower profit, about NT$69,000 a month if we buy, because it also counts customers lost to breakdowns and long lines.
 
 ## See it
 
@@ -33,7 +33,7 @@ Double-click `site/index.html`. It opens in a normal browser, in English or Trad
 
 ### Publish it
 
-Run `vercel` in this folder. `vercel.json` has the settings, and Vercel rebuilds the site from the files here on every deploy. The site asks search engines not to list it, but anyone with the address can open it unless you turn on Deployment Protection in Vercel.
+Run `vercel --prod` in this folder. Plain `vercel` only makes a preview. `vercel.json` has the settings, and Vercel rebuilds the site from the files here on every deploy. The site asks search engines not to list it, but anyone with the address can open it unless you turn on Deployment Protection in Vercel.
 
 ### Update it
 
@@ -42,7 +42,7 @@ The site is built from this folder, so edit the source, then run `node build.mjs
 | To change | Edit |
 |---|---|
 | Research | `docs/`, `PLAN.md`, and the Chinese copy in `docs/zh/` |
-| Starting costs and price | `model/business_model.py` |
+| Starting costs and price | `model/business_model.py`, then `docs/14-costs.md` for item prices |
 | Recipe amounts, menu prices, sugar levels | `model/recipes.py`, then the tables in `docs/9-recipes.md` and `docs/10-menu-and-ordering.md` |
 | Layout, machines, robot movements | `simulations/robot-cell/source/`, then "Run it again" in [How the robot makes a drink](docs/4-robot-cycle.md) |
 | Other starting values, labels, sources | `site/core.js` |
@@ -51,19 +51,23 @@ The site is built from this folder, so edit the source, then run `node build.mjs
 
 ## Read more
 
-1. [Market and competitors](docs/1-market-and-competitors.md)
-2. [Robot options and prices](docs/2-robot-options.md)
-3. [Business case](docs/3-business-case.md)
-4. [How the robot makes a drink](docs/4-robot-cycle.md)
-5. [Steps, rules and gaps to close](docs/5-steps-rules-gaps.md)
-6. [Simulation tools, including free ones](docs/6-simulation-tools.md)
-7. [Floor plan](docs/7-floor-plan.md)
-8. [Equipment: real machines, power and water](docs/8-equipment.md)
-9. [Recipes: amounts, cost per cup, refills (draft)](docs/9-recipes.md)
-10. [Menu and ordering: prices, choices, order steps (draft)](docs/10-menu-and-ordering.md)
+- [Market and competitors](docs/1-market-and-competitors.md)
+- [Robot options and prices](docs/2-robot-options.md)
+- [Business case](docs/3-business-case.md)
+- [How the robot makes a drink](docs/4-robot-cycle.md)
+- [Steps and open questions](docs/5-steps-rules-gaps.md)
+- [Floor plan](docs/7-floor-plan.md)
+- [Equipment: real machines, power and water](docs/8-equipment.md)
+- [Recipes: amounts, cost per cup, refills (draft)](docs/9-recipes.md)
+- [Menu and ordering: prices, choices, forgotten drinks (draft)](docs/10-menu-and-ordering.md)
+- [Running the shop: refills, cleaning, jams](docs/11-running-the-shop.md)
+- [Site checklist: one page for viewings](docs/12-site-checklist.md)
+- [Permits: what to apply for, in order](docs/13-permits.md)
+- [Costs, item by item](docs/14-costs.md)
+- [Supplier brief](docs/15-supplier-brief.md), to send in [Chinese](docs/zh/15-supplier-brief.md)
 
 `model/business_model.py` holds the numbers above. Change an input and run it to update them.
 
 ## What happens next
 
-[PLAN.md](PLAN.md) lists what we are preparing, what is blocking it, and which inputs are settled or still assumed.
+[PLAN.md](PLAN.md) lists what is still blocking us, and which inputs are settled or still assumed.

@@ -30,16 +30,16 @@ The syrup goes in at the ice machine while the ice drops, so there is no extra s
 
 ## Brewing the tea
 
-The technician makes this, one batch at a time. A full 19-litre keg takes two batches.
+The technician makes this, one batch at a time. A full keg takes two batches.
 
-1. Heat 10 litres of filtered water to 95°C.
-2. Add 250 g of black tea leaf, which is 1 g for every 40 ml of water.
+1. Heat 7.3 litres of filtered water to 95°C.
+2. Add 250 g of black tea leaf.
 3. Steep for 12 minutes, then take the leaf out.
-4. Expect about 9.4 litres, because the leaf keeps some of the water.
-5. Cool it, fill the keg and write the time on it.
+4. Cool it to about 38°C, then pour it over 2.7 kg of ice, which melts.
+5. Expect about 9.4 litres, because the leaf keeps some of the water. Fill the keg and write the time on it.
 6. Throw away what is left at the next refill, about 7 hours later.
 
-One keg serves both tea drinks, so the tea is brewed on the strong side to hold up against milk. Cooling still has no method or time. That belongs in the operating guide.
+Counting the ice, that is 1 g of leaf for every 40 ml of water. One keg serves both tea drinks, so the tea is brewed on the strong side to hold up against milk. [Running the shop](11-running-the-shop.md) has the timing.
 
 ## What each cup costs
 
@@ -52,37 +52,35 @@ One keg serves both tea drinks, so the tea is brewed on the strong side to hold 
 
 **The average is NT$13** if all four sell equally. The business case uses NT$15, so it holds, with NT$2 left for waste, straws and cleaning supplies.
 
-Coffee with milk costs more than twice as much to make as any other drink. So the draft menu charges NT$65 for it. At NT$55 for everything, a day of nothing but lattes would cut profit at 200 customers from about NT$76,000 to about NT$12,000 a month.
+Coffee with milk costs more than twice as much to make as any other drink. So the draft menu charges NT$65 for it. At NT$55 for everything, a day of nothing but lattes would cut profit at 200 customers from about NT$69,000 to about NT$5,000 a month.
 
 ## How long one refill lasts
 
-This is the main problem the recipes found. The simulation assumes 180 cups per refill.
+**About 160 cups, and tea runs out first.**
 
-| Supply | One fill | Cups it makes |
+| Supply | One fill | Everyone picks regular ice | With our guess at ice choices |
+|---|---|---|---|
+| **Tea** | 18.8 litres | 198 cups | **158 cups** |
+| Milk | 12 litres | 192 | 177 |
+| Cups | Four tubes of 60 | 240 | 240 |
+| Coffee beans | Two hoppers, 2.4 kg | 266 | 266 |
+| Coffee grounds bin | 60 to 110 coffees | 120 to 220 | 120 to 220 |
+
+Our guess is that half of tea customers pick regular ice, a quarter less and a quarter none. Less ice means more tea and milk in the cup.
+
+What that means with the robot bought:
+
+| Situation | Cups sold | Profit a month |
 |---|---|---|
-| **Milk** | 5 litres | **80** |
-| **Cups** | One 90 cm tube | **About 80 to 95**, our estimate |
-| Coffee beans | One 1.2 kg hopper | 133 |
-| Coffee grounds bin | 60 to 110 coffees | 120 to 220 |
-| Tea | 19 litres | 200 |
-| Ice | Made on site | Enough at 200 and 300 customers a day, runs out at 420 |
+| 200 customers, two visits | 194 | about NT$69,000 |
+| 200 customers, one visit | 171 | about NT$56,000 |
+| 200 customers, three visits | 193 | about NT$57,000 |
+| 300 customers, two visits | 271 | about NT$152,000 |
+| 300 customers, with twice the tea | 279 | about NT$161,000 |
 
-With 80 cups per refill, 200 customers a day and robot bought:
+**Two visits are right for 200 customers.** At 300, a second tea keg on tap is worth about NT$9,000 a month, more than a third visit.
 
-| Visits a day | Cups sold | Profit a month |
-|---|---|---|
-| 2 | 150 | about NT$29,000 |
-| 3 | 174 | about NT$45,000 |
-| 4 | 185 | about NT$48,000 |
-| 2, if one refill lasts 180 cups | 194 | about NT$76,000 |
-
-**So a bigger milk fridge and more cup tubes are worth more than extra visits.** Franke lists a 12-litre fridge, enough for 192 cups. It is as wide as the coffee machine, but the brochure pairs it with a different A400 version, so we have to ask. The cups need two or three tubes that take turns.
-
-**These counts assume regular ice.** Tea with less or no ice uses more tea and milk, so the 5-litre fridge drops to about 74 cups and the keg to about 160. See [Menu and ordering](10-menu-and-ordering.md).
-
-**The coffee machine is also at its limit.** Franke rates the A400 at [up to 100 cups a day](https://www.franke.com/gb/en/coffee-systems/products/fully-automatic-coffee-machines/a400-coffee-machine.html). At 200 customers we'd make about 97 coffees, and pour milk for about 49 teas on top. The next model, the A600, is rated at [up to 150](https://www.franke.com/content/dam/franke/us/en/coffee-systems/documents/spec-sheets/A600%20Spec%20Sheet.pdf). It has the same width and depth and is about 15 cm taller.
-
-**Milk can't stay in the machine overnight.** Franke's manual says to move it to a separate fridge. We also use about 12 litres a day. The floor plan has no fridge for that yet.
+**The model errs on the low side.** It assumes customers leave if the drink they want is sold out, though some would pick another.
 
 ## Please correct these
 
@@ -104,10 +102,10 @@ With 80 cups per refill, 200 customers a day and robot bought:
 
 ## How sure we are
 
-- **Published:** machine capacities, except the cup tube, and the shop prices we found.
+- **Published:** machine capacities, except the cup tubes, and the shop prices we found.
 - **Calculated:** what fits, how much ice melts, cost per cup and cups per refill. We assumed coffee reaches the cup at 75°C, and that the four drinks sell equally.
 - **Our estimates:** syrup at NT$40 a kilo, how much water the leaf keeps, and how tightly the cups stack.
-- **Not checked:** whether the A400 can brew 18 g at once, and Taiwan's own limit on how long tea may be kept.
+- **Not checked:** whether the A600 can brew 18 g at once, and Taiwan's own limit on how long tea may be kept.
 
 ## Sources
 
@@ -119,7 +117,8 @@ With 80 cups per refill, 200 customers a day and robot bought:
 | Coffee with milk | Double shot with 6 to 8 oz of milk | [Home Grounds](https://www.homegrounds.co/iced-latte/) |
 | Keeping tea | A brewer maker says to throw it away after 12 hours at room temperature | [Bunn](https://resource.bunn.com/library/pdf/preparation_of_tea_brochure.pdf) |
 | Machine limits | Hoppers, grounds bin, milk overnight | [Franke A400 manual](https://dslinc.com/wp-content/uploads/2025/01/20105027_TUM_A400_en.pdf) |
-| 12-litre milk fridge | 340 × 475 × 540 mm | [Franke brochure](https://cdn-s1.lyreco.com/staticswebshop/sds/ENMY/4955828.pdf) |
+| 12-litre milk fridge | Fits the A600 FM EC | [Franke brochure](https://cdn.shopify.com/s/files/1/0054/4551/7376/files/FRANKE_A600_Brochure_EN-590.0000.099_07-2018_low.pdf) |
+| Cup tubes | Up to 4 × 60 cups | [Robot kiosk on sale](https://www.expoccino.com/product/new-generation-robotic-cafe-xbot-cafe/) |
 | Cup | 134 mm tall, 90 mm across the top, 61 mm across the bottom | [Solo 16 oz](https://www.imperialdade.com/catalog/product-detail/solo-cold-cup-16-oz-wax-coated-paper-multicolor-bare-stock-print-50-count-bag-2?id=22517) |
 | Price: tea leaf | NT$165 to 185 for 600 g | [Lian Hong](https://www.lianhongtea.com.tw/products/25880) |
 | Price: milk | NT$145 to 166 a bottle of about 1.86 litres. We used NT$90 a litre | [TVBS](https://supertaste.tvbs.com.tw/hot/349007), [momo](https://www.momoshop.com.tw/product/11754997) |

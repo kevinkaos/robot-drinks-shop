@@ -8,7 +8,7 @@ machines.py. Where they stand is our own layout.
 import os
 import numpy as np
 import mujoco
-from machines import MACHINES
+from machines import MACHINES, CUP_TUBES
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE_Z = 0.80                       # top of the pedestal
@@ -23,8 +23,8 @@ STATIONS = {
     "tea":    (47,  0.64, 1.00),
     "seal":   (3,   0.62, 1.00),
 }
-CUP_TUBE = 0.90                      # height of the stack of spare cups
 GUARD_X = 0.78
+BIN = (0.55, -0.42, 0.26, 0.90)      # return bin for forgotten drinks: centre x, y, side, top
 LOCKER_Y, LOCKER_X, LOCKER_Z = -0.62, (-0.24, 0.0, 0.24), (0.98, 1.27)
 
 JOINTS = ["j1", "j2", "j3", "j4", "j5", "j6"]
@@ -58,9 +58,9 @@ def boxes():
     C = STATIONS["cup"][2]
     for st, m in MACHINES.items():
         back, front, base = m["d"] - m["cup"], -m["cup"], -m["tray"]       # from the cup's centre, and from its base
-        if st == "cup":                                                    # a dropper ring over the cup, with a tube of cups on top
+        if st == "cup":                                                    # a dropper ring over the cup, with turning tubes of cups on top
             local(st, "head", (m["d"], m["w"], m["h"]), (m["d"] / 2 - m["cup"], 0, 0.24 + m["h"] / 2))
-            local(st, "tube", (0.11, 0.11, CUP_TUBE), (0, 0, 0.24 + m["h"] + CUP_TUBE / 2))
+            T = CUP_TUBES; local(st, "tube", (T["across"], T["across"], T["h"]), (T["behind"], 0, 0.24 + m["h"] + T["h"] / 2))
             local(st, "body", (0.05, 0.10, 0.36), (back + 0.025, 0, 0.16))
         elif st == "tea":                                                  # the fridge is the cabinet; only the tap stands above it
             local(st, "body", (0.08, 0.08, 0.355), (0.16, 0, base + 0.1775))
@@ -89,6 +89,7 @@ def boxes():
     # clear panels that close the two gaps beside the lockers, so nobody can step in next to the arm
     for side, x in (("left", -GUARD_X), ("right", GUARD_X)):
         out.append((f"guard_{side}", (0.02, 0.53, 1.90), (x, -0.445, 0.95), 0))
+    x, y, side, top = BIN; out.append(("return_bin", (side, side, top), (x, y, top / 2), 0))
     return out
 
 

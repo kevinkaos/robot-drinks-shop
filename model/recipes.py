@@ -25,11 +25,11 @@ SUGAR = {"none": 0, "light": 7, "half": 12, "regular": 24}          # grams of s
 PRICE = {"leaf": 0.30, "beans": 0.50, "milk": 0.09, "syrup": 0.04, "cup": 1.4, "film": 0.7}   # a gram, a gram, a ml, a gram, each, each
 TEA = {"water": 10.0, "ratio": 40, "soaked_up": 2.5}                # litres a batch, water to leaf, water kept by each gram of leaf
 CUP = {"height": 126, "top": 43, "bottom": 30, "headroom": 20}      # inside of a 16 oz cup in mm (radii); empty space left on top
-HOLDS = {"Milk fridge, 5 l": ("milk", 5000), "Milk fridge, 12 l": ("milk", 12000), "Tea keg, 19 l": ("tea", 19000), "Syrup, 10 l": ("syrup", 13500),
-         "One bean hopper, 1.2 kg": ("beans", 1200), "Two bean hoppers, 2.4 kg": ("beans", 2400)}
+HOLDS = {"Milk fridge, 12 l": ("milk", 12000), "Tea keg, 19 l": ("tea", 19000), "Syrup, 10 l": ("syrup", 13500),
+         "Two bean hoppers, 2.4 kg": ("beans", 2400)}
 COFFEE_TEMP, COLD_TEMP = 75, 4                                      # in the cup, in the fridge, in C
 SYRUP_DENSITY, SUGAR_IN_SYRUP = 1.35, 0.77                          # grams a ml, share of the syrup that is sugar
-SALES_TAX, PAYMENT_FEE = 0.05, 0.02                                 # the same as business_model.py
+SALES_TAX, PAYMENT_FEE = 0.05, 0.03                                 # the same as business_model.py
 
 room = lambda h: pi * h / 3 * (CUP["bottom"] ** 2 + CUP["bottom"] * (r := CUP["bottom"] + (CUP["top"] - CUP["bottom"]) * h / CUP["height"]) + r * r) / 1000
 batch_leaf = TEA["water"] * 1000 / TEA["ratio"]

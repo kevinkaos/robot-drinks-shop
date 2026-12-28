@@ -12,7 +12,7 @@ ROOM = (-1.59, -3.18, 1.71, 1.82)            # 3.3 x 5 m inside; the street side
 WALL_Y = (-0.75, -0.71)                      # the partition between customers and the robot
 DOOR = (0.84, 1.64)                          # staff door in that partition, hinged at the right, opens towards customers
 LOCKERS = (-0.37, 0.37)
-FIXED = {"Sink and water filter": (-1.59, -0.71, -1.07, -0.31), "Spare cups and stock": (1.26, 1.47, 1.71, 1.82),
+FIXED = {"Sink and water filter": (-1.59, -0.71, -1.07, -0.31), "Spare cups and stock": (1.21, 1.35, 1.71, 1.82),
          "Tea brewer": (-1.59, 1.54, -1.01, 1.82)}                          # fills the tea keg; the technician uses it, not the arm
 SCREEN = (-1.59, -1.75, -1.47, -1.25)        # order screen on the left wall
 LINE = [(-1.09, -1.50), (-1.09, -2.10), (-1.09, -2.70), (-1.09, -3.30), (-0.59, -3.55), (0.01, -3.55), (0.61, -3.55), (1.21, -3.55)]
@@ -40,18 +40,18 @@ def service():
     out = {}
     for st, (a, _, _) in cell.STATIONS.items():
         r = outer(st) + STAFF_W / 2 + 0.03; out[st] = (r * math.cos(math.radians(a)), r * math.sin(math.radians(a)))
-    out["sink"] = (-1.25, 0.02); out["stock"] = (1.38, 1.14); out["brewer"] = (-0.64, 1.49)
+    out["sink"] = (-1.25, 0.02); out["stock"] = (1.38, 1.02); out["brewer"] = (-0.64, 1.49)
     return out
 
 
-def solids(door_open):
+def solids(door_open, bin=True):
     """Everything a person can't walk through: centre, half size, angle."""
     rect = lambda r: (np.array([(r[0] + r[2]) / 2, (r[1] + r[3]) / 2]), np.array([r[2] - r[0], r[3] - r[1]]) / 2, 0.0)
     x0, y0, x1, y1 = ROOM; w = 0.1
     out = [rect(r) for r in ((x0 - w, y0, x0, y1), (x1, y0, x1 + w, y1), (x0, y1, x1, y1 + w), SCREEN, *FIXED.values())]
     out += [rect((x0, WALL_Y[0], DOOR[0], WALL_Y[1])), rect((DOOR[1], WALL_Y[0], x1, WALL_Y[1]))]
     out.append(rect((DOOR[1], WALL_Y[0] - (DOOR[1] - DOOR[0]), DOOR[1] + 0.04, WALL_Y[0])) if door_open else rect((DOOR[0], WALL_Y[0], DOOR[1], WALL_Y[1])))
-    return out + [(np.array(c[:2]), np.array(s[:2]) / 2, math.radians(a)) for n, s, c, a in cell.boxes()] + [(np.zeros(2), np.array([.13, .13]), 0.0)]
+    return out + [(np.array(c[:2]), np.array(s[:2]) / 2, math.radians(a)) for n, s, c, a in cell.boxes() if bin or n != "return_bin"] + [(np.zeros(2), np.array([.13, .13]), 0.0)]
 
 
 def distance(P, things, people=()):
@@ -107,7 +107,7 @@ def check():
     row("closest two people, centre to centre", min(math.dist(a, b) for i, a in enumerate(every) for b in every[:i]), APART)
     row("closest person to a wall or the screen", float(distance(np.array(every), solids(False)).min()), BODY_R)
     swing = min(max(0, math.dist(p, (DOOR[1], WALL_Y[0]))) for p in crowd) - BODY_R; row("standing people from the door hinge", swing, DOOR[1] - DOOR[0])
-    print("Nobody can step in next to the arm"); go = widest(distance(GRID, solids(True)), (0, ROOM[1] - 0.5)); w = max(0, go((0.45, -0.35)))
+    print("Nobody can step in next to the arm"); go = widest(distance(GRID, solids(True, False)), (0, ROOM[1] - 0.5)); w = max(0, go((0.45, -0.35)))
     print(f"  widest way in beside the lockers                {w:5.2f} m  {'ok' if w < 0.3 else 'FAIL'}")
     if w >= 0.3: bad.append("the arm is not closed off")
     return bad
@@ -133,6 +133,7 @@ def draw(path):
     rect((rx0, WALL_Y[0], DOOR[0], WALL_Y[1]), "wall"); rect((DOOR[1], WALL_Y[0], rx1, WALL_Y[1]), "wall")
     for n, s, c, a in cell.boxes():
         if n.endswith(("stand", "body")): poly(corners(s, c, a), "m" if n.endswith("body") else "s")
+        if n == "return_bin": poly(corners(s, c, a), "s"); text(c[0], c[1], ["Return", "bin"], "z")
         if n == "lock_base" or n.startswith("guard"): poly(corners(s, c, a), "lock" if n == "lock_base" else "wall")
     for r in FIXED.values(): rect(r, "s")
     rect(SCREEN, "lock"); L = DOOR[1] - DOOR[0]; o.append(f'<path class="swing" d="M{X(DOOR[0]):.1f} {Y(WALL_Y[0]):.1f} A{L*K:.0f} {L*K:.0f} 0 0 0 {X(DOOR[1]):.1f} {Y(WALL_Y[0]-L):.1f} L{X(DOOR[1]):.1f} {Y(WALL_Y[0]):.1f}"/>')
@@ -144,7 +145,7 @@ def draw(path):
     names = {"cup": ["Cups"], "ice": ["Ice"], "coffee": ["Coffee", "+ milk fridge"], "tea": ["Tea fridge", "and tap"], "seal": ["Sealer"]}
     for k, (a, r, _) in cell.STATIONS.items():
         q = (r + outer(k)) / 2 + (0.05 if k == "seal" else 0.0); text(q * math.cos(math.radians(a)), q * math.sin(math.radians(a)), names[k])
-    text(0, 0, ["Robot", "arm"]); text(0, -0.68, ["Pickup lockers"]); text(-1.33, -0.51, ["Sink, water", "filter"]); text(1.485, 1.645, ["Cups,", "stock"]); text(-1.30, 1.68, ["Tea brewer"]); text(-1.12, -1.14, ["Order screen"], "t"); text(1.24, -0.87, ["Staff door"])
+    text(0, 0, ["Robot", "arm"]); text(0, -0.68, ["Pickup lockers"]); text(-1.33, -0.51, ["Sink, water", "filter"]); text(1.46, 1.585, ["Stock, spare", "milk fridge"]); text(-1.30, 1.68, ["Tea brewer"]); text(-1.12, -1.14, ["Order screen"], "t"); text(1.24, -0.87, ["Staff door"])
     text(-1.09, -2.41, ["Ordering"], "z"); text(1.15, -2.14, ["Waiting"], "z"); text(-0.2, -2.0, ["Customers"], "big"); text(-0.75, ry0 - 0.18, ["Open to the street"], "z"); o.append(f'<circle class="stop" cx="{X(0.72):.1f}" cy="{Y(ry0-0.18):.1f}" r="6"/>'); text(0.8, ry0 - 0.18, ["Technician's route"], "z", "start")
     e = [outer("cup"), outer("seal"), outer("coffee")]; dim((rx0, 0.30), (-e[0], 0.30), f"{depth_behind('cup'):.2f} m", (0, 0.09)); dim((e[1], 0.32), (rx1, 0.32), f"{depth_behind('seal'):.2f} m", (0, 0.09)); dim((0.28, e[2]), (0.28, ry1), f"{depth_behind('coffee'):.2f} m", (0.24, 0))
     dim((rx0, ry1 + 0.25), (rx1, ry1 + 0.25), f"{rx1-rx0:.1f} m", (0, 0.1)); dim((rx1 + 0.3, ry0), (rx1 + 0.3, ry1), f"{ry1-ry0:.1f} m", (0.2, 0)); dim((rx0 - 0.3, WALL_Y[1]), (rx0 - 0.3, ry1), f"{ry1-WALL_Y[1]:.2f} m", (-0.22, 0)); dim((rx0 - 0.3, ry0), (rx0 - 0.3, WALL_Y[0]), f"{WALL_Y[0]-ry0:.2f} m", (-0.22, 0))

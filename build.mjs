@@ -5,7 +5,7 @@
 import {readFileSync as read, writeFileSync as write, existsSync} from 'node:fs';
 const check = process.argv.includes('--check'), root = new URL('.', import.meta.url), file = p => new URL(p, root), text = p => read(file(p), 'utf8'), problems = [];
 
-const PAGES = ['PLAN', '1-market-and-competitors', '2-robot-options', '3-business-case', '4-robot-cycle', '5-steps-rules-gaps', '6-simulation-tools', '7-floor-plan', '8-equipment', '9-recipes', '10-menu-and-ordering'];
+const PAGES = ['PLAN', '1-market-and-competitors', '2-robot-options', '3-business-case', '4-robot-cycle', '5-steps-rules-gaps', '7-floor-plan', '8-equipment', '9-recipes', '10-menu-and-ordering', '11-running-the-shop', '12-site-checklist', '13-permits', '14-costs', '15-supplier-brief'];
 const shape = s => ({links: [...s.matchAll(/\]\((\S+?)\)/g)].map(m => m[1].replace(/^(\.\.\/)+/, '').replace(/^docs\//, '')).sort().join('\n'), headings: (s.match(/^#+ /gm) || []).length, rows: (s.match(/^\|/gm) || []).length, bullets: (s.match(/^(- |\d+\. )/gm) || []).length});
 const docs = {};
 for (const slug of PAGES) {
@@ -18,6 +18,9 @@ for (const slug of PAGES) {
 
 const py = text('model/business_model.py'), model = {budget: +py.match(/^BUDGET = ([\d_]+)/m)[1].replaceAll('_', '')};
 for (const [, k, v] of py.match(/^PLAN = \{[\s\S]*?^\}/m)[0].matchAll(/"(\w+)": ([\d_.]+)/g)) model[k] = +v.replaceAll('_', '');
+const items = [...py.matchAll(/^    \("(\w+)", "([^"]+)", ([\d_]+), "(\w+)"\),/gm)].map(([, line, name, cost, how]) => ({line, name, cost: +cost.replaceAll('_', ''), how}));
+for (const k of ['fit_out', 'equipment', 'automation']) if (!(model[k] = items.filter(i => i.line === k).reduce((a, i) => a + i.cost, 0))) throw new Error(`build.mjs could not read the ${k} prices in model/business_model.py`);
+for (const i of items) if (existsSync(file('docs/14-costs.md')) && !text('docs/14-costs.md').includes(i.cost.toLocaleString('en-US'))) problems.push(`docs/14-costs.md doesn't show NT$${i.cost.toLocaleString('en-US')} for: ${i.name}`);
 
 /* the menu for the order screen, from the lists in model/recipes.py */
 const rp = text('model/recipes.py'), menu = {};

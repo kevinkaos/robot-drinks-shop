@@ -1,7 +1,7 @@
 /* Tabs, the adjustment panel, and keeping everything on screen in step. */
 (() => {
 const {$, t, nt, near} = RDS, G = RDS.pages, tab = () => RDS.route[0], VIEWS = ['overview', 'floor', 'sim', 'money', 'research'];
-const FIRST = {overview: ['demand', 'robot'], floor: ['room', 'size'], shop: ['demand', 'robot', 'care'], arm: ['times'], order: ['demand', 'cup'], money: ['demand', 'robot', 'monthly', 'cup', 'open'], research: []}, here = () => tab() === 'sim' ? RDS.route[1] : tab();
+const FIRST = {overview: ['demand', 'robot'], floor: ['room', 'size'], shop: ['demand', 'robot', 'care', 'supply', 'pickup'], arm: ['times'], order: ['demand', 'cup'], money: ['demand', 'robot', 'monthly', 'cup', 'open'], research: []}, here = () => tab() === 'sim' ? RDS.route[1] : tab();
 
 /* ---------- panel ---------- */
 const P = $('panel'); let openGroups = new Set();
