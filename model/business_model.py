@@ -27,6 +27,7 @@ ITEMS = [
     ("automation", "Syrup dispenser", 9_000, "listed"),
     ("automation", "Six pickup lockers the shop can open remotely", 80_000, "estimate"),
     ("automation", "Four cameras, installed", 22_500, "listed"),
+    ("automation", "Sensors for the alerts", 6_000, "estimate"),
 ]
 _sum = lambda line: sum(i[2] for i in ITEMS if i[0] == line)
 PLAN = {

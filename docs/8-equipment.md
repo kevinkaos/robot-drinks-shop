@@ -9,7 +9,7 @@ One real reference model for each machine, used to size the [floor plan](7-floor
 | Move the cup (robot arm) | Techman TM5-900 | Reaches 900 mm, lifts 4 kg, weighs 22.6 kg | [Datasheet](https://Kingbarcode.com/specsheet/TM5_Datasheet.pdf) |
 | Drop a cup | Componenti Vending 674, under four tubes of 60 cups | 192 × 220 × 102 mm. The tubes: 250 × 250 × 600 mm, our estimate | [Datasheet](http://compo.it/wp-content/uploads/2020/12/212-4de4f7d050125.pdf), [kiosk with four tubes](https://www.expoccino.com/product/new-generation-robotic-cafe-xbot-cafe/) |
 | Ice | Hoshizaki DCM-115L | 350 × 585 × 815 mm | [Maker](https://www.hoshizaki.co.jp/p/dcm/dcm-115l.html), [Taiwan dealer](https://www.ocantech.com.tw/goods.php?id=2383) |
-| Coffee and cold milk | Franke A600 FM EC, two bean hoppers | 340 × 600 × 750 mm | [Spec sheet](https://www.franke.com/content/dam/franke/us/en/coffee-systems/documents/spec-sheets/A600%20Spec%20Sheet.pdf) |
+| Coffee, and cold or hot milk | Franke A600 FM EC, two bean hoppers | 340 × 600 × 750 mm | [Spec sheet](https://www.franke.com/content/dam/franke/us/en/coffee-systems/documents/spec-sheets/A600%20Spec%20Sheet.pdf) |
 | Milk fridge, under the coffee machine | Franke SU12 EC, 12 litres | 340 × 475 × 540 mm | [Brochure](https://cdn.shopify.com/s/files/1/0054/4551/7376/files/FRANKE_A600_Brochure_EN-590.0000.099_07-2018_low.pdf) |
 | Tea fridge with a tap | Kegco ICHK-15-SS, one 19-litre keg | 378 × 600 × 866 mm | [Retailer](https://www.beveragefactory.com/coffee/iced-coffee-kegerators/kegco-ichk-15-ss-commercial-outdoor-dispenser.html), read through search results only |
 | Seal the top | Yi Fang 益芳 ET-95SN, takes paper cups | 340 × 360 × 610 mm | [Maker](https://www.yifunggroup.com/en/product/Automatic-Cup-Sealing-Machine-ET-95SN.html) |
@@ -40,7 +40,7 @@ The sugar dispenser goes inside the ice machine's stand: see [Menu and ordering]
 
 ## Why these machines
 
-- **A small ice machine won't do.** Hoshizaki's smaller DCM-60KE makes 38 kg a day at 32°C and stores 1.9 kg. At 200 cups a day with 150 g of ice each, it would sit empty for about 2.5 hours. The DCM-115L makes about 95 kg a day at 30°C, stores 5 kg, and never runs out at 200. It keeps up at 300 cups. At 420 we'd lose about 5 customers a day to missing ice.
+- **A small ice machine won't do.** Hoshizaki's smaller DCM-60KE makes 38 kg a day at 32°C and stores 1.9 kg. At 200 cups a day with 150 g of ice each, it would sit empty for about 2.5 hours. The DCM-115L makes about 95 kg a day at 30°C, stores 5 kg, and never runs out at 200. It keeps up at 300 cups, and at 420 if about a third of coffees are hot.
 - **One milk supply serves both drinks.** For tea with milk, the arm stops at the coffee machine for cold milk on its way to the tea. We tested the route: no collisions, about 5 seconds of movement from ice to tea.
 - **Our cup is too tall for some cup dispensers.** One type sold for coffee robots takes cups [up to 120 mm](https://newmatic.com/product/bt-cup-l90-newmatic-cup-dispenser/). Ours is 134 mm.
 
@@ -78,7 +78,7 @@ We read the makers' manuals and data sheets on 28 December 2026. **Where we foun
 | Machine | Takes orders? | What we found | What to do |
 |---|---|---|---|
 | Robot arm | **Yes** | It has [16 inputs and 16 outputs at 24 V](https://Kingbarcode.com/specsheet/TM5_Datasheet.pdf), so it can switch other machines on and off | Use it as the controller |
-| Coffee machine, with the milk | **Yes, if Franke gives access** | The [manual, page 78](https://www.gaasbeek.nl/assets/files/franke-a600-gebruikershandleiding-en.pdf), lets another company's app choose and start a drink. Franke opens its [remote connection on request](https://www.franke.com/content/dam/franke/language-masters/en/coffee-systems/documents/terms-and-conditions/international/digital-services/franke_cs_data_information_notice_global_en_2026.pdf.coredownload.pdf). One [robot café maker](https://vendinglab.tech/xbot-robotic-cafe/) uses this model | Ask Franke for access, and whether it still works when the internet is down |
+| Coffee machine, with the milk | **Yes, if Franke gives access** | The [manual, page 78](https://www.gaasbeek.nl/assets/files/franke-a600-gebruikershandleiding-en.pdf), lets another company's app choose and start a drink. Franke opens its [remote connection on request](https://www.franke.com/content/dam/franke/language-masters/en/coffee-systems/documents/terms-and-conditions/international/digital-services/franke_cs_data_information_notice_global_en_2026.pdf.coredownload.pdf). One [robot café maker](https://vendinglab.tech/xbot-robotic-cafe/) uses this model | Ask Franke's [Taiwan agent](https://cica.com.tw/franke-taiwan-since-1996/) for access, and whether it still works when the internet is down |
 | Cup dropper | **Yes, by wiring** | It is a bare [24 V part](http://compo.it/wp-content/uploads/2020/12/212-4de4f7d050125.pdf), and a small switch detects each drop | Wire it to the arm. Turning the four tubes needs its own motor, not picked yet |
 | Ice machine | **No** | Ours has only a push lever. The [button version](https://www.hoshizaki.co.jp/p/dcm/dcm-115l-p.html) is the same size and can have a [foot switch fitted at the factory](https://www.hoshizaki.co.jp/p/dcm/detail1.html) | Order that version and connect the robot in place of the foot switch |
 | Sugar dispenser | **No** | It has 16 buttons. The [wiring diagram, page 12](https://omcan.com/instruction_manual/44645_fructosedispenser), shows an input for an external switch, but the manual never explains it | Ask what the input does, or use a small pump the robot can switch |
@@ -87,7 +87,7 @@ We read the makers' manuals and data sheets on 28 December 2026. **Where we foun
 | Tea brewer | **No** | Its [page](http://www.great-idea.com.tw/index.php/ge300.html) lists only a touchscreen and USB | Nothing. The technician runs it |
 | Pickup lockers and order screen | **No** | No model picked yet | Choose only ones the robot can control |
 
-- **The foot switch idea is ours.** Hoshizaki doesn't mention robots, and we don't know if Taiwan dealers can order that version.
+- **The foot switch idea is ours.** Hoshizaki doesn't mention robots, and the Taiwan shops we found [list only the lever version](https://www.xiangzheng.com.tw/product-1482.html). A dealer has to say if the other one can be ordered.
 - **Three ice amounts need a plan.** A [sister model](https://hoshizaki.com.hk/wp-content/uploads/2025/04/DCM-120LS-HC_User-Manual.pdf) gives one set amount for each press, from 20 to 990 g. Set to 40 g, two, four or five presses give 80, 160 or 200 g. That may take longer than the 4 seconds we allow.
 - **If Franke says no,** Thermoplan sells coffee machines with a [connection made for robots](https://www.thermoplan.ch/en/products/digital-solutions/api-coffee-machines) that doesn't need the cloud. It would need a new size check and arm plan.
 
@@ -95,7 +95,7 @@ We read the makers' manuals and data sheets on 28 December 2026. **Where we foun
 
 - **Outside sizes** are the makers' own, except the tea fridge.
 - **Where the cup sits** was scaled off the makers' drawings for the coffee machine, ice machine and cup dropper. For the tea tap and the sealer's tray it is our guess.
-- **Ice per cup** is 150 g, or 200 g for black coffee, in the [draft recipes](9-recipes.md).
+- **Ice per cup** is 150 g, or 200 g for iced black coffee and none for hot coffee, in the [draft recipes](9-recipes.md).
 - **The coffee machine's cup position** is taken from the smaller A400, which has the same width and depth.
 - **Daily limits:** Franke rates the A600 for [up to 150 cups a day](https://www.franke.com/content/dam/franke/us/en/coffee-systems/documents/spec-sheets/A600%20Spec%20Sheet.pdf). We'd make about 97 coffees at 200 customers, plus milk for tea.
 

@@ -4,10 +4,10 @@ Every item the shop needs besides the robot, with a price and how we know it. Ch
 
 ## What we learned
 
-- **Everything besides the robot comes to NT$870,100.** Opening costs NT$2.76 million if we buy the robot, and leaves NT$244,000 in the bank.
+- **Everything besides the robot comes to NT$876,100.** Opening costs NT$2.76 million if we buy the robot, and leaves NT$238,000 in the bank.
 - **The robot's price has to include its machines.** Buying our reference arm, coffee machine, ice machine and the rest one by one comes to about NT$1.8 million at list prices, before a gripper, software, shipping or duty. The budget has NT$1.3 million for all of it.
 - **Payment fees are about 3%.** That is close to NT$10,000 a month at 200 customers.
-- **About a fifth of the NT$870,100 is still our own estimate.** The lockers are the biggest one.
+- **About a fifth of the NT$876,100 is still our own estimate.** The lockers are the biggest one.
 
 ## Fit-out
 
@@ -45,7 +45,8 @@ Every item the shop needs besides the robot, with a price and how we know it. Ch
 | Syrup dispenser | 9,000 | Listed, nearly new, second-hand | [Yahoo auction](https://tw.bid.yahoo.com/item/101045950113/index.md) |
 | Six pickup lockers the shop can open remotely | 80,000 | Our estimate. A plain six-door electronic locker is about 21,500 | [Rouen](https://www.rouenlockers.com.tw/product.html?c1=3) |
 | Four cameras, installed | 22,500 | Listed, 19,000 to 37,000 | [PRO360](https://www.pro360.com.tw/price/cctv_installment) |
-| **Total** | **275,400** | | |
+| Sensors for the [alerts](11-running-the-shop.md) | 6,000 | Our estimate. Three Wi-Fi fridge thermometers at about US$33 each, and small sensors for the ice, sugar and sealer | [Amazon](https://www.amazon.com/dp/B0B79N7VP7) |
+| **Total** | **281,400** | | |
 
 ## If we bought the robot's machines one by one
 
@@ -70,6 +71,7 @@ The business case has NT$25,000 for this line, on top of rent, visits, robot and
 | Broadband | 900 | [Home plan price](https://www.bnext.com.tw/article/90435/chnet-wifi-package-2026). No business price found |
 | Mobile data backup | 200 | [Listed](https://mrmad.com.tw/2026-best-4g-unlimited-data-plans) |
 | Till software, with invoices | 1,950 | [iCHEF](https://www.ichefpos.com/zh-tw/pricing) |
+| LINE messages for the alerts | 0 | [Free up to 200 a month](https://tw.linebiz.com/column/LINEOA-2026-Price-Plan/), then 1,000 |
 | Alarm monitoring | 2,500 | [PRO360](https://www.pro360.com.tw/price/security_guard) |
 | Bookkeeping | 3,000 | Our estimate |
 | Insurance | 3,000 | Our estimate |
@@ -94,5 +96,5 @@ Payment fees: LINE Pay lists [3.15% with tax](https://amaygo.com/blog/line-pay-m
 - **Read on the page:** fit-out, order screens, cameras, till software, the ice machine and the sealer.
 - **Seen only in search results:** most of the rest. Open the link before quoting one.
 - **Foreign prices** were converted at NT$33 to the dollar and leave out shipping, duty and tax.
-- **Not priced yet:** the foot switch for the ice machine, a sugar pump the robot can switch, and a motor to turn the cup tubes. See [Equipment](8-equipment.md).
+- **Not priced yet:** the software for the alerts, Franke's online service, the foot switch for the ice machine, a sugar pump the robot can switch, and a motor to turn the cup tubes. See [Equipment](8-equipment.md).
 - **To change a price,** edit the list in `model/business_model.py` and this page, then run `node build.mjs`. It warns if the two don't match.

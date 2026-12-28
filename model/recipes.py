@@ -12,7 +12,7 @@ DRINKS = {                      # price on the menu, ice, tea, coffee (hot), mil
     "Coffee": {"price": 50, "ice": 200, "tea": 0, "coffee": 120, "milk": 0, "beans": 18, "syrup": 0, "share": 0.25},
     "Coffee with milk": {"price": 65, "ice": 150, "tea": 0, "coffee": 50, "milk": 170, "beans": 18, "syrup": 0, "share": 0.25},
 }
-LESS_ICE = {                    # what changes when the customer picks less ice or no ice. Coffee can't: it is poured hot
+LESS_ICE = {                    # what changes when the customer picks less ice or no ice. An iced coffee can't: it is poured hot
     "Black tea": {"ice": 80, "tea": 300},
     "Black tea with milk": {"ice": 80, "tea": 195, "milk": 105},
 }
@@ -20,6 +20,11 @@ NO_ICE = {
     "Black tea": {"ice": 0, "tea": 390},
     "Black tea with milk": {"ice": 0, "tea": 255, "milk": 135},
 }
+HOT = {                         # the two coffees made hot: no ice, more water or more (steamed) milk
+    "Coffee": {"ice": 0, "coffee": 330},
+    "Coffee with milk": {"ice": 0, "milk": 280},
+}
+HOT_SHARE = 0.30                # our guess at how many coffees are ordered hot, over a year
 ICE_CHOICE = {"regular": 0.50, "less": 0.25, "none": 0.25}           # our guess at what tea customers pick, for the second refill column
 SUGAR = {"none": 0, "light": 7, "half": 12, "regular": 24}          # grams of syrup
 PRICE = {"leaf": 0.30, "beans": 0.50, "milk": 0.09, "syrup": 0.04, "cup": 1.4, "film": 0.7}   # a gram, a gram, a ml, a gram, each, each
@@ -56,9 +61,11 @@ def average(k):
 
 
 def chosen(name):
-    """One drink, averaged over the ice choices."""
+    """One drink, averaged over the ice choices, or over iced and hot."""
     d, w = DRINKS[name], ICE_CHOICE
     kinds = {"regular": d, "less": {**d, **LESS_ICE.get(name, {})}, "none": {**d, **NO_ICE.get(name, {})}}
+    if name in HOT:
+        w, kinds = {"iced": 1 - HOT_SHARE, "hot": HOT_SHARE}, {"iced": d, "hot": {**d, **HOT[name]}}
     return {k: sum(kinds[c][k] * w[c] for c in w) for k in d}
 
 
@@ -67,7 +74,7 @@ if __name__ == "__main__":
     limit = room(CUP["height"] - CUP["headroom"])
     print(f"Cup: {room(CUP['height']):.0f} ml to the brim, {limit:.0f} ml with {CUP['headroom']} mm left empty\n")
     for name, d in DRINKS.items():
-        for label, v in ((name, d), (name + ", less ice", {**d, **LESS_ICE.get(name, {})}), (name + ", no ice", {**d, **NO_ICE.get(name, {})})):
+        for label, v in ((name, d), (name + ", less ice", {**d, **LESS_ICE.get(name, {})}), (name + ", no ice", {**d, **NO_ICE.get(name, {})}), (name + ", hot", {**d, **HOT.get(name, {})})):
             if v == d and label != name:
                 continue
             c, m, full = cup(v), cost(v), cup({**v, "syrup": max(SUGAR.values())})["fill"]
@@ -77,8 +84,8 @@ if __name__ == "__main__":
     print("Added sugar: " + ", ".join(f"{k} {g * SUGAR_IN_SYRUP:.0f} g" for k, g in SUGAR.items()))
     print(f"Tea batch: {batch_leaf:.0f} g of leaf in {TEA['water']:.0f} l of water gives about {batch_tea / 1000:.1f} l")
     mixed = {n: chosen(n) for n in DRINKS}
-    print(f"With the ice choices, the average cup costs NT${sum(sum(cost(d).values()) * d['share'] for d in mixed.values()):.1f}")
-    print("\nCups one fill makes: everyone takes regular ice, or the ice choices above")
+    print(f"With the ice and hot choices, the average cup costs NT${sum(sum(cost(d).values()) * d['share'] for d in mixed.values()):.1f}")
+    print("\nCups one fill makes: everyone takes regular ice, or the ice and hot choices above")
     for name, (k, amount) in HOLDS.items():
         print(f"  {name:26} {amount / average(k):5.0f} {amount / sum(d[k] * d['share'] for d in mixed.values()):6.0f}")
     print("\nNeeded for   " + "".join(f"{k:>9}" for k in ("ice kg", "tea l", "milk l", "beans kg", "syrup kg")))

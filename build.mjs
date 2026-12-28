@@ -24,9 +24,9 @@ for (const i of items) if (existsSync(file('docs/14-costs.md')) && !text('docs/1
 
 /* the menu for the order screen, from the lists in model/recipes.py */
 const rp = text('model/recipes.py'), menu = {};
-for (const [, k, body] of rp.matchAll(/^(DRINKS|LESS_ICE|NO_ICE) = \{([\s\S]*?)^\}/gm)) menu[k.toLowerCase()] = JSON.parse('{' + [...body.matchAll(/^ +("[^"]+": \{.*\}),/gm)].map(m => m[1]).join(',') + '}');
+for (const [, k, body] of rp.matchAll(/^(DRINKS|LESS_ICE|NO_ICE|HOT) = \{([\s\S]*?)^\}/gm)) menu[k.toLowerCase()] = JSON.parse('{' + [...body.matchAll(/^ +("[^"]+": \{.*\}),/gm)].map(m => m[1]).join(',') + '}');
 for (const [, k, body] of rp.matchAll(/^(SUGAR|PRICE|TEA) = (\{.*?\})/gm)) menu[k.toLowerCase()] = JSON.parse(body);
-if (Object.keys(menu).length !== 6 || Object.keys(menu.drinks).length !== 4) throw new Error('build.mjs could not read the menu in model/recipes.py');
+if (Object.keys(menu).length !== 7 || Object.keys(menu.drinks).length !== 4) throw new Error('build.mjs could not read the menu in model/recipes.py');
 
 const out = {'site/content.js': '/* Made by build.mjs from docs/, PLAN.md and model/. Do not edit. */\nwindow.CONTENT=' + JSON.stringify({model, menu, docs}) + ';\n', 'site/data.js': text('simulations/robot-cell/data.js')};
 for (const p in out) {

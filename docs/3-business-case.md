@@ -9,12 +9,12 @@ All figures are planning estimates in NT$. `model/business_model.py` reproduces 
 | Robot, delivered and installed | 1,300,000 | 0 |
 | Fit-out, wiring, drains, sign | 420,200 | 420,200 |
 | Order screen, payment, water filter | 174,500 | 174,500 |
-| Tea equipment, lockers, cameras | 275,400 | 275,400 |
+| Tea equipment, lockers, cameras | 281,400 | 281,400 |
 | Deposit and first month | 105,000 | 105,000 |
 | First stock and opening marketing | 160,000 | 160,000 |
 | Registration, testing, insurance | 70,000 | 70,000 |
-| 10% for surprises | 250,510 | 120,510 |
-| **Total** | **2,755,610** | **1,325,610** |
+| 10% for surprises | 251,110 | 121,110 |
+| **Total** | **2,762,210** | **1,332,210** |
 
 The three middle lines are added up from [real prices, item by item](14-costs.md). **The robot price has to include its coffee machine, ice machine, cup dropper and sealer.** Bought one by one, they and the arm come to about NT$1.8 million.
 
@@ -31,7 +31,7 @@ The three middle lines are added up from [real prices, item by item](14-costs.md
 
 ## Each cup
 
-NT$55 with 5% sales tax inside, less NT$15 for ingredients, paper cup and sealing film, and 3% for payment fees. About **NT$36** is left to cover fixed costs. The [draft recipes](9-recipes.md) come to about NT$13 on average, before waste.
+NT$55 with 5% sales tax inside, less NT$15 for ingredients, paper cup and sealing film, and 3% for payment fees. About **NT$36** is left to cover fixed costs. The [draft recipes](9-recipes.md) come to about NT$14.6 on average, before waste.
 
 ## What the shop simulation shows
 
@@ -40,11 +40,11 @@ One arm at 45 cups an hour, open 8 am to 10 pm, robot bought.
 | Situation | Result |
 |---|---|
 | 200 customers a day | 194 served, about NT$69,000 profit a month |
-| 300 customers a day | 271 served, about NT$152,000. The line costs about 12 customers a day, and tea or milk running out about 13 |
-| 420 customers a day, three visits | 353 served, about NT$228,000. One arm loses about 45 a day to the line. A second arm puts the budget about NT$1.2 million over and earns less, because supplies then run out first. It also doesn't fit in the 5-ping [floor plan](7-floor-plan.md) |
+| 300 customers a day | 266 served, about NT$147,000. The line costs about 12 customers a day, and tea or milk running out about 18 |
+| 420 customers a day, three visits | 350 served, about NT$226,000. One arm loses about 46 a day to the line. A second arm puts the budget about NT$1.2 million over and earns less, because supplies then run out first. It also doesn't fit in the 5-ping [floor plan](7-floor-plan.md) |
 | 200 customers, 10 breakdowns a week at about 2 hours each | 169 served, profit falls to about NT$42,000 |
 
-**Each supply runs out on its own.** One refill makes about 160 cups, and tea runs out first. See [Recipes](9-recipes.md).
+**Each supply runs out on its own.** One refill makes about 160 cups. Tea and milk run out at about the same time. See [Recipes](9-recipes.md).
 
 ## Left out
 

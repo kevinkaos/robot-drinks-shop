@@ -47,11 +47,14 @@
   <div id="simShop">
    <div class="stage" id="sStage"><div class="tags" id="sTags" aria-hidden="true"></div><div id="clock"><b class="num" id="time">12:00</b><span id="say"></span></div><p class="failed" id="sNote" hidden data-zh="3D 畫面無法載入，請檢查網路連線。數字仍可使用。">The 3D view could not load. Check your internet connection. The numbers still work.</p></div>
    <div class="row"><button id="sPlay" class="main"></button>
-    <fieldset class="seg" aria-label="Playback speed" data-zh-label="播放速度"><label><input type="radio" name="sSp" value="1"><span data-zh="實際速度">Real time</span></label><label><input type="radio" name="sSp" value="10" checked><span>10×</span></label><label><input type="radio" name="sSp" value="60"><span>60×</span></label></fieldset>
-    <button id="lunch" data-zh="跳到午餐尖峰">Go to lunch rush</button><button id="jam" data-zh="讓機器人故障">Break the robot</button><button id="visit" data-zh="派維護人員">Send maintenance</button>
+    <fieldset class="seg" aria-label="Playback speed" data-zh-label="播放速度"><label><input type="radio" name="sSp" value="1"><span data-zh="實際速度">Real time</span></label><label><input type="radio" name="sSp" value="10" checked><span>10×</span></label><label><input type="radio" name="sSp" value="60"><span>60×</span></label><label><input type="radio" name="sSp" value="600"><span>600×</span></label></fieldset>
+    <button id="empty" class="key" data-zh="從全滿到售完">Full to sold out</button><button id="lunch" data-zh="跳到午餐尖峰">Go to lunch rush</button><button id="jam" data-zh="讓機器人故障">Break the robot</button><button id="visit" data-zh="派維護人員">Send maintenance</button>
     <span class="gap"></span><button data-sv="shop" data-zh="全店">Whole shop</button><button data-sv="robot" data-zh="機器人">Robot</button><button data-sv="door" data-zh="顧客視角">Customer</button><button data-sv="top" data-zh="俯視">From above</button><button id="sLab" aria-pressed="true" data-zh="標籤">Labels</button></div>
+   <section id="tank" hidden aria-labelledby="kHead"><div id="kTop"><h2 id="kHead" class="num"></h2><button id="kAgain" data-zh="換一天試試">Try another day</button><button id="kEnd" data-zh="回到正常的一天">Back to a normal day</button></div><p id="kSay"></p>
+    <div id="kRows"></div><div id="kAxis" class="num" aria-hidden="true"></div><p id="kPlan" class="quiet"></p><p id="kOdds" class="quiet"></p><ul id="kList" aria-live="polite"></ul></section>
    <div id="live"><div><b class="num" id="lWait">0</b><span data-zh="等候中">waiting now</span></div><div><b class="num" id="lSold">0</b><span data-zh="今日已售杯數">cups served today</span></div><div><b class="num" id="lLost">0</b><span data-zh="流失顧客">customers lost</span></div><div><b class="num" id="lMin">0</b><span data-zh="平均等候">average wait</span></div><div><b class="num" id="lStock">0</b><span data-zh="距離補貨剩餘杯數">cups until refill</span></div></div>
    <div id="levels" role="group" aria-label="Supplies left" data-zh-label="剩餘備料"></div>
+   <div id="phone" aria-live="polite"></div>
    <div id="day"><h2 id="dHead"></h2><p data-zh="依你的設定模擬 28 天的平均。各時段的<b class='k'>售出杯數</b>與<b class='bad'>流失顧客</b>。">Averaged over 28 simulated days with your settings. <b class="k">Cups served</b> and <b class="bad">customers lost</b>, by hour.</p><div id="hours"></div><div class="stats" id="why"></div><div id="supply"></div></div>
   </div>
 

@@ -14,14 +14,14 @@ What the technician does, in what order, and how long it takes. The times are ou
 | Supply | One fill | Cups it makes | Used a day at 200 customers | Bring from stock |
 |---|---|---|---|---|
 | Black tea | 18.8 litres, two batches | **158** | 23 litres | 1 kg of leaf |
-| Milk | 12 litres | 177 | 13 litres | 7 bottles of 1.86 litres |
+| Milk | 12 litres | **158** | 15 litres | 8 bottles of 1.86 litres |
 | Paper cups | 240, in four tubes | 240 | 194 | 4 packs of 50 |
 | Coffee beans | 2.4 kg, in two hoppers | 266 | 1.8 kg | 2 kg |
-| Ice | 5 kg stored, 95 kg made a day | Makes its own | 26 kg, plus about 11 kg to cool the tea | Nothing |
+| Ice | 5 kg stored, 95 kg made a day | Makes its own | 21 kg, plus about 11 kg to cool the tea | Nothing |
 | Syrup | 10 litres | About 2,250 | 0.9 litres | Every 11 days |
 | Sealing film | One roll | About 3,000 | 194 | Every 15 days |
 
-Tea runs out first. The live version is on the website under Simulation, The shop.
+Tea and milk run out at about the same time, and milk goes first in winter. The live version is on the website under Simulation, The shop. **"Full to sold out" there plays a whole day with no refill** in about a minute and a half, and shows when each supply runs out.
 
 ## How to make the tea cold
 
@@ -77,6 +77,32 @@ Tea leaves the brewer at about 95°C and has to go into the fridge cold. The tea
 | Every week | Wash the ice machine's outlet, clean fridge seals, count the stock, test one refund and the door lock |
 | By the maker's manual | Change the water filter, deep-clean the ice machine, clean the tea line, service the robot |
 
+## Alerts to your phone
+
+**Designed, not built.** You can watch it work on the website: Simulation, The shop, then "Break the robot" or "Very busy".
+
+| Level | When | What you do |
+|---|---|---|
+| **Go now** | The robot stopped and a remote restart failed. A drink is sold out. A fridge is above [7°C, the legal limit](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0040122), for 30 minutes. Forgotten drinks fill every locker. The shop has gone silent for 5 minutes. | Send someone at once |
+| **Go early** | A supply won't last until the next refill | Move the next visit forward |
+| **For information** | One cup failed and the retry worked. A supply was refilled. | Nothing. Read it in the daily summary |
+
+**"Low" isn't a fixed number.** Fifty cups are plenty at 2 pm and too few at 11 am. So the alert compares what is left with what a normal day still needs before the next refill. It has to be early, because getting there and brewing tea takes about an hour and three quarters.
+
+| What can go wrong | How the shop notices | Ready? |
+|---|---|---|
+| Supplies run low | Counts orders and recipes since the last refill. The technician confirms each refill on a phone | Needs our own software |
+| Robot stops or drops a cup | The robot reports the step that failed | Ask the supplier |
+| Coffee machine or milk fault | Franke says its [online service](https://www.franke.com/gb/en/coffee-systems/products/digital-services.html) sends alerts | Ask its [Taiwan agent](https://cica.com.tw/franke-taiwan-since-1996/) for the price |
+| Ice, sugar or sealer fault | These only beep or show a code. Small sensors on them tell the robot | Sensors are in the [costs](14-costs.md) |
+| A fridge gets warm | A Wi-Fi thermometer in each of the three fridges | In the costs |
+| Power or internet fails | A service outside the shop expects a signal every minute, and alerts you when it stops | Needs our own software |
+
+- **How it reaches you:** a LINE message from the shop's own account. LINE's free plan covers [200 messages a month](https://tw.linebiz.com/column/LINEOA-2026-Price-Plan/), and each message counts once for every person who gets it. LINE Notify, the old free tool, has closed.
+- **If nobody answers in 5 minutes,** the system phones you, then a second person. Someone has to be that second person.
+- **How often:** about four a week at 200 customers, by our simulation. Three are the robot stopping. That uses our guess of three breakdowns a week.
+- **What it is worth:** we assume a breakdown is fixed in 45 minutes. If nobody knew and it took 4 hours, we'd lose about NT$8,000 a month.
+
 ## When something jams
 
 The first question is always whether it can be fixed from a phone.
@@ -100,7 +126,7 @@ The first question is always whether it can be fixed from a phone.
 
 ## Still to settle
 
-- **Alerts to your phone.** Not designed yet. The shop can work out supplies from orders and refills, the robot can report a failed step, and Franke says its [online service](https://www.franke.com/gb/en/coffee-systems/products/digital-services.html) sends alerts. We found no remote alert for ice, sugar or the sealer. A low-supply alert should ask whether stock will last until the next visit: on a normal day only about 50 cups are left at 2 pm.
+- **Who builds the alerts.** The robot supplier may already have them, so the [supplier brief](15-supplier-brief.md) asks. Whatever is missing needs a small program of our own.
 - **Milk overnight.** Franke's manual says not to leave milk in the machine overnight, but nobody is there at closing time. Options: fill only about 6 litres in the afternoon and throw away what is left each morning, or pay for a short closing visit, about NT$3,750 a month for 30 minutes. I'd ask Franke before choosing.
 - **Working behind the machines while the robot moves.** The technician stands outside the arm's half circle, but opening a machine could reach into it. The supplier has to confirm this is safe.
 - **How long the tea may be kept.** A brewer maker says [12 hours](https://resource.bunn.com/library/pdf/preparation_of_tea_brochure.pdf). We found no official Taiwan limit, so it is on the list of [questions for the health department](13-permits.md).
@@ -110,4 +136,4 @@ The first question is always whether it can be fixed from a phone.
 
 - **Calculated:** what a refill holds, daily use, ice for cooling, and customers lost to longer stops.
 - **From makers:** heating time, tank sizes and store sizes.
-- **Our estimates:** every cleaning and refilling time, and the jam targets. Time them on the first day with real machines.
+- **Our estimates:** the alert limits, every cleaning and refilling time, and the jam targets. Time them on the first day with real machines.
