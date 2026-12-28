@@ -52,7 +52,8 @@ const I = [
   ['beans', 'supply', 'Coffee beans in the hoppers', '豆槽裡的咖啡豆', .6, 6, .1, 2.4, kilo, 'real', 'Two hoppers of 1.2 kg.', '兩個 1.2 公斤的豆槽。', '9-recipes'],
   ['iceHold', 'supply', 'Ice the machine stores', '製冰機的儲冰量', 1, 40, .5, 5, kilo, 'real', 'The machine refills itself all day.', '製冰機整天會自動補冰。', '8-equipment'],
   ['iceMake', 'supply', 'Ice it makes in a day', '每天製冰量', 20, 250, 5, 95, kilo, 'real', 'At 30°C in the room.', '室溫 30°C 時。', '8-equipment'],
-  ['milkShare', 'supply', 'Drinks ordered with milk', '加牛奶的飲料比例', 0, 100, 5, 50, pct, 'guess', 'The more milk drinks, the sooner the milk runs out.', '加牛奶的越多，牛奶越快用完。', '9-recipes'],
+  ['milkTea', 'supply', 'Teas ordered with milk', '紅茶加牛奶的比例', 0, 100, 5, 50, pct, 'guess', 'In one Taiwan survey plain tea came first, with milk tea close behind.', '一份台灣調查中，純茶最多，奶茶緊追在後。', '9-recipes'],
+  ['milkCoffee', 'supply', 'Coffees ordered with milk', '咖啡加牛奶的比例', 0, 100, 5, 50, pct, 'guess', 'Convenience stores report 40 to 60% lattes. A latte takes about twice the milk of a milk tea.', '超商的拿鐵約占四到六成。一杯拿鐵的牛奶約是鮮奶茶的兩倍。', '9-recipes'],
   ['lessIce', 'supply', 'Teas ordered with less ice', '紅茶選少冰的比例', 0, 100, 5, 25, pct, 'guess', 'Less ice means more tea and milk in the cup.', '冰越少，杯裡的茶和牛奶越多。', '10-menu-and-ordering'],
   ['noIce', 'supply', 'Teas ordered with no ice', '紅茶選去冰的比例', 0, 100, 5, 25, pct, 'guess', '', '', '10-menu-and-ordering'],
   ['hot', 'supply', 'Coffees ordered hot', '咖啡選熱飲的比例', 0, 100, 5, 30, pct, 'guess', 'A hot latte uses 280 ml of milk instead of 170. Expect more in winter.', '熱拿鐵用 280 毫升牛奶，冰拿鐵是 170。冬天比例會更高。', '10-menu-and-ordering'],
@@ -117,11 +118,13 @@ const query = () => { const q = new URLSearchParams(); R.changed().forEach(id =>
 R.address = () => { if (R.ready) history.replaceState(null, '', '#' + R.route.join('/') + '?' + query()) };
 R.link = () => location.href.split('#')[0] + '#' + R.route.join('/') + '?' + query();
 R.go = (...route) => { if (route.join('/') !== R.route.join('/')) history.pushState(null, '', '#' + route.join('/') + '?' + query()); R.route = route; R.tell('route'); };
-const load = () => { const [path, q] = location.hash.slice(1).split('?'), p = new URLSearchParams(q); if (path) R.route = path.split('/').map(decodeURIComponent); return p };
+/* links and saved settings from before milk was split in two */
+const split = o => { if (o.milkShare !== undefined) { o.milkTea ??= o.milkShare; o.milkCoffee ??= o.milkShare; delete o.milkShare } return o };
+const load = () => { const [path, q] = location.hash.slice(1).split('?'), p = new URLSearchParams(split(Object.fromEntries(new URLSearchParams(q)))); if (path) R.route = path.split('/').map(decodeURIComponent); return p };
 addEventListener('popstate', () => { const p = load(); if (p.size) { const o = Object.fromEntries(Object.keys(R.IN).map(id => [id, p.get(id) ?? R.IN[id].def])); R.set(o) } R.tell('route') });
 Object.keys(R.IN).forEach(id => R.v[id] = R.IN[id].def);
 { const p = load(), given = [...p.keys()].some(k => R.IN[k]); let o = {};
-  if (given) o = Object.fromEntries(p); else if (!p.size) try { o = JSON.parse(store.get('rds-inputs')) || {} } catch {}
+  if (given) o = Object.fromEntries(p); else if (!p.size) try { o = split(JSON.parse(store.get('rds-inputs')) || {}) } catch {}
   for (const id in o) { const x = good(id, o[id]); if (x !== undefined) R.v[id] = x }
   R.lang = ({en: 'en', zh: 'zh'})[p.get('lang')] || store.get('rds-lang') || (/^zh/i.test(navigator.language) ? 'zh' : 'en') }
 derive();

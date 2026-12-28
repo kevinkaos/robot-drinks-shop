@@ -77,6 +77,17 @@ Our guess is that half of tea customers pick regular ice, a quarter less and a q
 
 **In winter, milk will run out first.** If half the coffees are hot, one fill makes 147 cups. At 7 in 10, it makes 138.
 
+**The drink mix is our guess too:** half of customers order coffee, half of teas have milk, and half of coffees do. Coffee matters more, because a latte takes about twice the milk of a milk tea. At 200 customers a day:
+
+| Teas with milk | Coffees with milk | One fill makes | Runs out first | On a typical day, with no refill |
+|---|---|---|---|---|
+| **50%, our guess** | **50%, our guess** | **158 cups** | Tea | 16:36 |
+| 70% | 50% | 139 | Milk | 16:11 |
+| 50% | 60% | 139 | Milk | 15:45 |
+| 50% | 70% | 124 | Milk | 14:55, before the 15:00 refill |
+
+Change either one on the website: "Teas ordered with milk" and "Coffees ordered with milk". Replace them with real orders after the first two weeks.
+
 What that means with the robot bought:
 
 | Situation | Cups sold | Profit a month |
@@ -115,7 +126,7 @@ What that means with the robot bought:
 
 - **Published:** machine capacities, except the cup tubes, and the shop prices we found.
 - **Calculated:** what fits, how much ice melts, cost per cup and cups per refill. We assumed coffee reaches the cup at 75°C, and that the four drinks sell equally.
-- **Our estimates:** both hot recipes, how many coffees are ordered hot, syrup at NT$40 a kilo, how much water the leaf keeps, and how tightly the cups stack.
+- **Our estimates:** both hot recipes, how many customers order coffee, how many coffees are ordered hot, syrup at NT$40 a kilo, how much water the leaf keeps, and how tightly the cups stack.
 - **Not checked:** how long the A600 takes to steam 280 ml of milk, whether it can brew 18 g at once, and Taiwan's own limit on how long tea may be kept.
 
 ## Sources
@@ -132,6 +143,8 @@ What that means with the robot bought:
 | 12-litre milk fridge | Fits the A600 FM EC | [Franke brochure](https://cdn.shopify.com/s/files/1/0054/4551/7376/files/FRANKE_A600_Brochure_EN-590.0000.099_07-2018_low.pdf) |
 | Cup tubes | Up to 4 × 60 cups | [Robot kiosk on sale](https://www.expoccino.com/product/new-generation-robotic-cafe-xbot-cafe/) |
 | Cup | 134 mm tall, 90 mm across the top, 61 mm across the bottom | [Solo 16 oz](https://www.imperialdade.com/catalog/product-detail/solo-cold-cup-16-oz-wax-coated-paper-multicolor-bare-stock-print-50-count-bag-2?id=22517) |
+| Coffees with milk | Convenience stores, 2024: 42% latte, 52% americano. Other reports go up to 60% latte. Seen in search results only | [CMoney](http://ca-techinsight.cmoney.tw/%E8%B6%85%E5%95%86%E5%92%96%E5%95%A1%E6%B6%88%E8%B2%BB%E7%BF%92%E6%85%A3%E5%A4%A7%E8%A7%A3%E5%AF%86%EF%BD%9C%E4%B8%8D%E5%90%8C%E5%B9%B4%E9%BD%A1%E5%B1%A4%E6%9C%80%E6%84%9B%E5%96%9D%E4%BB%80%E9%BA%BC/) |
+| Teas with milk | Plain tea is ordered most, milk tea close behind. Seen in search results only | [Taiwan Trend Research](https://www.twtrend.com/trend-detail/drink/) |
 | Cup for hot drinks | A 16 oz paper cup, 90 mm across, rated 0 to 95°C | [Riiqi](https://store.riiqi.com.tw/products/%E5%86%B7%E7%86%B1%E7%B4%99%E6%9D%AF%E5%AE%A2%E8%A3%BD%E5%8D%B0%E5%88%B7-16oz%CF%8690) |
 | Price: tea leaf | NT$165 to 185 for 600 g | [Lian Hong](https://www.lianhongtea.com.tw/products/25880) |
 | Price: milk | NT$145 to 166 a bottle of about 1.86 litres. We used NT$90 a litre | [TVBS](https://supertaste.tvbs.com.tw/hot/349007), [momo](https://www.momoshop.com.tw/product/11754997) |

@@ -9,7 +9,7 @@ for (const n in MENU.drinks) NEED[n] = [{}, MENU.less_ice[n], MENU.no_ice[n], ME
 M.KEEP = ['tea', 'milk', 'cups', 'beans']; M.SUPPLY = [...M.KEEP, 'ice'];   /* the technician refills KEEP; the machine makes ice all day */
 M.full = P => ({tea: P.tea * 1000, milk: P.milk * 1000, cups: P.cups, beans: P.beans * 1000, ice: P.iceHold * 1000});
 /* what an average cup uses, and how many cups one fill makes */
-M.uses = P => { const m = P.mix / 100, k = P.milkShare / 100, no = P.noIce / 100, hot = P.hot / 100, less = Math.min(1 - no, P.lessIce / 100), o = {}; M.SUPPLY.forEach(s => { o[s] = 0; [0, 1].forEach(c => [0, 1].forEach(w => { const n = NEED[DRINK(c, w)], q = (c ? m : 1 - m) * (w ? k : 1 - k); o[s] += q * (c ? n[0][s] * (1 - hot) + n[3][s] * hot : n[0][s] * (1 - no - less) + n[1][s] * less + n[2][s] * no) })) }); return o };
+M.uses = P => { const m = P.mix / 100, no = P.noIce / 100, hot = P.hot / 100, less = Math.min(1 - no, P.lessIce / 100), o = {}; M.SUPPLY.forEach(s => { o[s] = 0; [0, 1].forEach(c => [0, 1].forEach(w => { const n = NEED[DRINK(c, w)], q = (c ? m : 1 - m) * ((k => w ? k : 1 - k)((c ? P.milkCoffee : P.milkTea) / 100)); o[s] += q * (c ? n[0][s] * (1 - hot) + n[3][s] * hot : n[0][s] * (1 - no - less) + n[1][s] * less + n[2][s] * no) })) }); return o };
 M.refill = P => { const u = M.uses(P), f = M.full(P), o = {}; M.KEEP.forEach(s => o[s] = u[s] ? f[s] / u[s] : Infinity); const first = M.KEEP.reduce((a, s) => o[s] < o[a] ? s : a); return {of: o, first, cups: Math.floor(o[first] + 1e-6)} };
 const waiting = S => [...S.line, ...S.jobs, ...(S.ord ? [S.ord] : [])], ZERO = () => ({tea: 0, milk: 0, cups: 0, beans: 0, ice: 0});
 M.left = (P, S) => { const u = M.uses(P); return Math.max(0, Math.floor(Math.min(...M.KEEP.map(s => u[s] ? S.st[s] / u[s] : Infinity)))) };
@@ -39,7 +39,7 @@ M.step = (P, S) => {
     if (!S.fault && r() < P.faults / 7 / ((P.b - P.a) * 3600)) M.breakIt(S, P.fix * 60 * (.5 + r()));
     if (EXTRA[P.visits].some(v => v * 3600 === S.t)) M.visit(P, S);
     if (r() < P.cust * W[H] / WS / 3600) {
-      const c = {id: ++uid, t0: S.t, coffee: r() * 100 < P.mix}, r2 = S.r2, milk = r2() * 100 < P.milkShare, ice = r2() * 100, n = S.line.length + S.jobs.length + (S.ord ? 1 : 0) + S.arms.filter(a => a.c).length, est = (n + 1) * 3600 / P.speed / P.arms + S.visit, ok = P.pat * 60 * (.6 + .8 * r());
+      const coffee = r() * 100 < P.mix, c = {id: ++uid, t0: S.t, coffee}, r2 = S.r2, milk = r2() * 100 < (coffee ? P.milkCoffee : P.milkTea), ice = r2() * 100, n = S.line.length + S.jobs.length + (S.ord ? 1 : 0) + S.arms.filter(a => a.c).length, est = (n + 1) * 3600 / P.speed / P.arms + S.visit, ok = P.pat * 60 * (.6 + .8 * r());
       c.forgot = r2() * 100 < P.forget; c.w = Math.min(600, Math.max(5, -Math.log(1 - r2()) * P.tPick)); c.need = NEED[DRINK(c.coffee, milk)][c.coffee ? ice < P.hot ? 3 : 0 : ice < P.noIce ? 2 : ice < P.noIce + P.lessIce ? 1 : 0];
       const q = waiting(S), kept = s => q.reduce((a, x) => a + x.need[s], c.need[s]), gone = S.visit ? null : M.KEEP.find(s => c.need[s] && S.st[s] < kept(s)), thaw = Math.max(0, kept('ice') - S.st.ice) / (P.iceMake / 86.4), full = blocked(P, S) ? P.clear === 'robot' ? Math.max(0, S.ready[0].done + P.limit * 60 - S.t) : Infinity : 0;
       if (S.fault) lose(S, c, 'down'); else if (gone) { S.short[gone]++; lose(S, c, 'out') } else if (est > ok) lose(S, c, 'line'); else if (est + full > ok) lose(S, c, 'lock'); else if (est + thaw > ok) { S.short.ice++; lose(S, c, 'out') } else { c.ok = S.t + 8; S.line.push(c) }
