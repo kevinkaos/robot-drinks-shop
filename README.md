@@ -15,16 +15,39 @@ Budget: NT$3 million for one store. Last updated 28 December 2026.
 | Break-even | about 125 cups a day | about 175 cups a day |
 | Profit at 200 cups a day | about NT$83,000 a month | about NT$30,000 a month |
 
-These are planning estimates, not quotes. The rental price is a US figure, because no Taiwan price was found. The average bubble tea shop in Taiwan sells about 190 cups a day at the same price. The shop simulation shows slightly lower profit, because it also counts customers lost to breakdowns and long lines.
+These are planning estimates, not quotes. They need one refill to last about 180 cups, and the machines picked so far manage about 80: see [Recipes](docs/9-recipes.md). The rental price is a US figure, because no Taiwan price was found. The average bubble tea shop in Taiwan sells about 190 cups a day at the same price. The shop simulation shows slightly lower profit, because it also counts customers lost to breakdowns and long lines.
 
 ## See it
 
-| Simulation | What it answers | Open |
-|---|---|---|
-| **The shop** | What happens at lunch rush, when the robot breaks, or when rent and price change | `simulations/shop/index.html` |
-| **The robot arm** | Exactly how one tea and one coffee are made, move by move, with a real arm model | `simulations/robot-cell/index.html` |
+Double-click `site/index.html`. It opens in a normal browser, in English or Traditional Chinese, and needs an internet connection.
 
-Download the folder, then double-click either file. They open in a normal browser and need an internet connection.
+| Tab | What it shows |
+|---|---|
+| **Overview** | Profit, buying against renting, and what is blocking us |
+| **Floor plan** | The layout with live space checks. Select a machine for its facts and size |
+| **Simulation** | The shop on a busy day, the robot arm move by move, and a clickable order screen |
+| **Money** | Startup costs, monthly costs and what each cup leaves |
+| **Research** | Every page below, plus a list of all inputs and where they come from |
+
+**Adjust** opens one panel with every input. A change updates all the tabs. Machine widths are locked for now, because a different width needs a new arm plan. **Copy link** shares your exact settings, and **Copy changes** lists them, so they can be made permanent in this folder.
+
+### Publish it
+
+Run `vercel` in this folder. `vercel.json` has the settings, and Vercel rebuilds the site from the files here on every deploy. The site asks search engines not to list it, but anyone with the address can open it unless you turn on Deployment Protection in Vercel.
+
+### Update it
+
+The site is built from this folder, so edit the source, then run `node build.mjs`:
+
+| To change | Edit |
+|---|---|
+| Research | `docs/`, `PLAN.md`, and the Chinese copy in `docs/zh/` |
+| Starting costs and price | `model/business_model.py` |
+| Recipe amounts, menu prices, sugar levels | `model/recipes.py`, then the tables in `docs/9-recipes.md` and `docs/10-menu-and-ordering.md` |
+| Layout, machines, robot movements | `simulations/robot-cell/source/`, then "Run it again" in [How the robot makes a drink](docs/4-robot-cycle.md) |
+| Other starting values, labels, sources | `site/core.js` |
+
+`node build.mjs --check` reports anything out of date, including a Chinese page that no longer matches the English one.
 
 ## Read more
 
@@ -34,17 +57,13 @@ Download the folder, then double-click either file. They open in a normal browse
 4. [How the robot makes a drink](docs/4-robot-cycle.md)
 5. [Steps, rules and gaps to close](docs/5-steps-rules-gaps.md)
 6. [Simulation tools, including free ones](docs/6-simulation-tools.md)
+7. [Floor plan](docs/7-floor-plan.md)
+8. [Equipment: real machines, power and water](docs/8-equipment.md)
+9. [Recipes: amounts, cost per cup, refills (draft)](docs/9-recipes.md)
+10. [Menu and ordering: prices, choices, order steps (draft)](docs/10-menu-and-ordering.md)
 
 `model/business_model.py` holds the numbers above. Change an input and run it to update them.
 
-## Decisions so far
+## What happens next
 
-- One rented storefront of about 5 ping, not a kiosk in someone else's lobby.
-- A robot arm makes every drink. Nobody works in the shop; maintenance staff visit about twice a day.
-- Black tea and coffee to start.
-
-## What we need next
-
-1. Three supplier quotes: installed price, monthly rental, cups an hour, repair time and spare parts.
-2. An uncut video of the supplier's robot making one coffee and one tea **in paper cups**, which Taipei requires.
-3. A real address, checked for zoning, power, water and drainage.
+[PLAN.md](PLAN.md) lists what we are preparing, what is blocking it, and which inputs are settled or still assumed.

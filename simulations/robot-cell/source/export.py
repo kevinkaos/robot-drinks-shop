@@ -1,4 +1,4 @@
-"""Pack the plan, the cell and a light copy of Techman's meshes into ../data.js for the web page.
+"""Pack the plan, the cell and a light copy of Techman's meshes into data.js. The website copies it when node build.mjs runs.
 
 Needs Techman's visual meshes: git clone https://github.com/TechmanRobotInc/tmr_ros1
 Run:  python export.py path/to/tmr_ros1
@@ -6,7 +6,7 @@ Run:  python export.py path/to/tmr_ros1
 import base64, json, sys
 import numpy as np
 import trimesh, fast_simplification
-import cell
+import cell, shop
 
 src = sys.argv[1] + "/tm_description/meshes/tm5-900/visual/"
 names = ["tm5-base", "tmr_400w_01", "tm5-900_arm1", "tm5-900_arm2", "tmr_100w_01", "tmr_100w_02", "tmr_ee"]
@@ -44,6 +44,7 @@ m, d = cell.load(); r = lambda a: np.round(np.asarray(a, float), 5).tolist()
 data = {"arm": {"base": cell.BASE_Z, "tcp": cell.TCP, "joints": [{"p": r(m.body(f"l{i}").pos), "q": r(m.body(f"l{i}").quat)} for i in range(1, 7)], "links": links},
         "cup": {"h": cell.CUP_H, "r": cell.CUP_R}, "boxes": [{"n": n, "s": r(s), "c": r(c), "a": a} for n, s, c, a in cell.boxes()],
         "stations": {k: {"p": r(cell.station(k)[0]), "u": r(cell.station(k)[1]), "r": cell.STATIONS[k][1]} for k in cell.STATIONS},
-        "lockers": [r(cell.locker(i)[0]) for i in range(6)], "fps": 25, "plan": json.load(open("plan.json"))}
+        "lockers": [r(cell.locker(i)[0]) for i in range(6)], "shop": shop.export(), "fps": 25, "plan": json.load(open("plan.json"))}
 notice = open("tm5-900/LICENSE").read().strip()
-open("../data.js", "w").write("/* Made by source/plan.py and source/export.py. The arm model comes from Techman Robot Inc.:\n\n" + notice + "\n*/\nwindow.CELL=" + json.dumps(data, separators=(",", ":")) + ";\n")
+text = ("/* Made by source/plan.py and source/export.py. The arm model comes from Techman Robot Inc.:\n\n" + notice + "\n*/\nwindow.CELL=" + json.dumps(data, separators=(",", ":")) + ";\n")
+open("../data.js", "w").write(text)

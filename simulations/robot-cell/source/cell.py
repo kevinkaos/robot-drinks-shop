@@ -2,11 +2,13 @@
 
 Units are metres. z is up, the customers stand on the -y side.
 The arm (link lengths, joint limits, joint speeds, collision shapes) comes from
-Techman's public model in ./tm5-900. Everything else is our own layout.
+Techman's public model in ./tm5-900. The machines are sized from real models in
+machines.py. Where they stand is our own layout.
 """
 import os
 import numpy as np
 import mujoco
+from machines import MACHINES
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE_Z = 0.80                       # top of the pedestal
@@ -21,6 +23,8 @@ STATIONS = {
     "tea":    (47,  0.64, 1.00),
     "seal":   (3,   0.62, 1.00),
 }
+CUP_TUBE = 0.90                      # height of the stack of spare cups
+GUARD_X = 0.78
 LOCKER_Y, LOCKER_X, LOCKER_Z = -0.62, (-0.24, 0.0, 0.24), (0.98, 1.27)
 
 JOINTS = ["j1", "j2", "j3", "j4", "j5", "j6"]
@@ -50,20 +54,30 @@ def boxes():
         c = u * (r + off[0]) + v * off[1]
         out.append((f"{st}_{name}", size, (c[0], c[1], z + off[2]), a))
 
-    # body behind the cup, head above it, tray below it   (size = depth, width, height)
-    local("cup", "body", (0.10, 0.20, 0.62), (0.14, 0, 0.31))
-    local("cup", "head", (0.16, 0.16, 0.36), (0.02, 0, 0.42))
-    local("ice", "body", (0.30, 0.34, 0.66), (0.24, 0, 0.33))
-    local("ice", "head", (0.17, 0.16, 0.20), (0.01, 0, 0.33))
-    local("coffee", "body", (0.34, 0.36, 0.62), (0.26, 0, 0.31))
-    local("coffee", "head", (0.18, 0.30, 0.26), (0.01, 0, 0.37))
-    local("tea", "body", (0.30, 0.36, 0.66), (0.24, 0, 0.33))
-    local("tea", "head", (0.17, 0.14, 0.14), (0.01, 0, 0.31))
-    local("seal", "body", (0.18, 0.26, 0.46), (0.17, 0, 0.23))
-    local("seal", "head", (0.22, 0.20, 0.16), (-0.01, 0, 0.32))
-    for st in STATIONS:
-        local(st, "tray", (0.14, 0.14, 0.03), (0.015, 0, -0.015))
-        local(st, "stand", (0.34, 0.36, 0.95), (0.20, 0, -0.495))
+    # each machine drawn from its reference model: a body behind the cup, a head above it, a tray and a cabinet below
+    C = STATIONS["cup"][2]
+    for st, m in MACHINES.items():
+        back, front, base = m["d"] - m["cup"], -m["cup"], -m["tray"]       # from the cup's centre, and from its base
+        if st == "cup":                                                    # a dropper ring over the cup, with a tube of cups on top
+            local(st, "head", (m["d"], m["w"], m["h"]), (m["d"] / 2 - m["cup"], 0, 0.24 + m["h"] / 2))
+            local(st, "tube", (0.11, 0.11, CUP_TUBE), (0, 0, 0.24 + m["h"] + CUP_TUBE / 2))
+            local(st, "body", (0.05, 0.10, 0.36), (back + 0.025, 0, 0.16))
+        elif st == "tea":                                                  # the fridge is the cabinet; only the tap stands above it
+            local(st, "body", (0.08, 0.08, 0.355), (0.16, 0, base + 0.1775))
+            local(st, "head", (0.20, 0.05, 0.05), (0.09, 0, m["clear"] + 0.045))
+        elif st == "seal":                                                 # the cup holder slides out in front of the machine
+            local(st, "body", (m["d"], m["w"], m["h"]), (front + m["d"] / 2, 0, base + m["h"] / 2))
+        else:
+            wall = 0.055 + CUP_R                                           # the recess the cup slides into ends just behind it
+            top = base + m["h"]
+            local(st, "body", (back - wall, m["w"], m["h"]), ((wall + back) / 2, 0, base + m["h"] / 2))
+            local(st, "head", (wall - front, m["w"], top - m["clear"]), ((wall + front) / 2, 0, (top + m["clear"]) / 2))
+        inner = -0.04 if st == "cup" else front
+        if st in ("ice", "coffee"): local(st, "tray", (wall - front, m["w"], m["tray"]), ((wall + front) / 2, 0, -m["tray"] / 2))     # its own drip tray
+        else: local(st, "tray", (0.14, 0.14, 0.03), (0.01, 0, -0.015 if st != "tea" else base + 0.015))
+        outside = back + (0.05 if st == "cup" else 0)
+        low = C - m["tray"]                                                # counter height that puts every cup at the same level
+        local(st, "stand", (outside - inner, max(m["w"], 0.30), low), ((outside + inner) / 2, 0, low / 2 - C))
     # pickup lockers: floors, dividers, back is open towards the arm
     y = LOCKER_Y - 0.01
     for r, z in enumerate(LOCKER_Z):
@@ -72,6 +86,9 @@ def boxes():
     for i, x in enumerate((-0.365, -0.12, 0.12, 0.365)):
         out.append((f"lock_wall{i}", (0.014, 0.16, 0.57), (x, y, LOCKER_Z[0] + 0.265), 0))
     out.append(("lock_base", (0.74, 0.30, 0.94), (0, y - 0.05, 0.47), 0))
+    # clear panels that close the two gaps beside the lockers, so nobody can step in next to the arm
+    for side, x in (("left", -GUARD_X), ("right", GUARD_X)):
+        out.append((f"guard_{side}", (0.02, 0.53, 1.90), (x, -0.445, 0.95), 0))
     return out
 
 

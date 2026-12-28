@@ -193,11 +193,12 @@ def pose(q):
     return x, u / np.linalg.norm(u)
 
 
-def go(run, p, u, back, full, holding, tray, up=0.0):
+def go(run, p, u, back, full, holding, tray, up=0.0, via=None):
     """Pull out of the last machine, swing round, and slide straight into the next one."""
     p, u = np.asarray(p), np.asarray(u); pre = p - u * back + np.array([0, 0, up]); allow = TRAYS
     out = [run.q] + getattr(run, "retreat", [])[1:]                       # straight back out of the last machine
-    arc = swing(*pose(out[-1]), pre, u, out[-1])
+    arc = [out[-1]] if via is None else swing(*pose(out[-1]), *via, out[-1])
+    arc = arc and (lambda b: b and arc + b[1:])(swing(*pose(arc[-1]), pre, u, arc[-1]))
     if arc is None: raise SystemExit(f"cannot swing round to {pre.round(3)}")
     q_pre = arc[-1]
     ln = line(pre, p + np.array([0, 0, up]), u, q_pre)
@@ -208,14 +209,15 @@ def go(run, p, u, back, full, holding, tray, up=0.0):
     run.retreat = dn[::-1] + ln[::-1][1:]
 
 
-def make(kind, slot, home):
+def make(kind, home):
+    """Everything up to the sealed cup. deliver() adds the locker."""
     r = Run(home); G = lambda who, hold: r.wait("arm", GRIP, who, hold)
     p, u = cell.station("cup"); r.step("cup", "Take a paper cup", "The dispenser drops one cup. The gripper closes on it from the side.")
     go(r, p, u, 0.17, False, False, True); r.wait("cup", MACHINE["cup"], "Cup drops", False); G("Gripper closes", True)
     p, u = cell.station("ice"); r.step("ice", "Add ice", "The arm holds the cup under the chute.")
     go(r, p, u, 0.17, False, True, True, 0.012); r.wait("ice", MACHINE["ice"], "Ice drops", True)
     if kind == "tea":
-        p, u = cell.station("tea"); r.step("tea", "Pour the black tea", "The arm holds the cup under the brewer's tap.")
+        p, u = cell.station("tea"); r.step("tea", "Pour the black tea", "The arm holds the cup under the tap of the tea fridge.")
         go(r, p, u, 0.17, False, True, True, 0.012); r.wait("tea", MACHINE["tea"], "Tea pours", True)
     else:
         p, u = cell.station("coffee"); r.step("coffee", "Brew the coffee", "The arm sets the cup down and backs away. The machine grinds and brews on its own.")
@@ -223,13 +225,20 @@ def make(kind, slot, home):
         r.wait("coffee", MACHINE["coffee"], "Coffee brews", False)
         r.retreat = []; r.move(line(p - u * .17 + np.array([0, 0, .012]), p, u, r.q), False, False, TRAYS); G("Gripper closes", True)
         r.retreat = line(p, p - u * .17 + np.array([0, 0, .012]), u, r.q)
-    p, u = cell.station("seal"); r.step("seal", "Seal the top", "The arm sets the cup in the sealer, lets go, and waits for the film to melt on.")
+    p, u = cell.station("seal"); r.step("seal", "Seal the top", "The arm sets the cup on the sealer's tray and lets go. The machine pulls it in, seals it and pushes it back out.")
     go(r, p, u, 0.17, True, True, True, 0.012); G("Gripper opens", False); r.move(r.retreat, False, False, TRAYS)
     r.wait("seal", MACHINE["seal"], "Film seals", False)
     r.move(line(p - u * .17 + np.array([0, 0, .012]), p, u, r.q), False, False, TRAYS); G("Gripper closes", True); r.retreat = line(p, p - u * .17 + np.array([0, 0, .012]), u, r.q)
+    return r
+
+
+def deliver(made, slot, home):
+    """Take the sealed cup to one locker and go back to the start. Leaves `made` untouched."""
+    r = Run(made.q); r.retreat = made.retreat; G = lambda who, hold: r.wait("arm", GRIP, who, hold)
     p, u = cell.locker(slot); r.step("lock", "Put it in a pickup locker", "The customer's locker lights up once the arm is clear.")
-    go(r, p, u, 0.17, False, True, True, 0.012); G("Gripper opens", False)
-    r.move(r.retreat, False, False, TRAYS); back = swing(*pose(r.q), *pose(home), r.q, turn=1)
+    go(r, p, u, 0.19, False, True, True, 0.012, CLEAR); G("Gripper opens", False)
+    r.move(r.retreat, False, False, TRAYS); back = swing(*pose(r.q), *CLEAR, r.q, turn=1)
+    back = back and (lambda b: b and back + b[1:])(swing(*pose(back[-1]), *pose(home), back[-1], turn=1))
     if back is None: raise SystemExit('cannot get back to the start')
     if np.abs(back[-1] - home).max() > 0.02: raise SystemExit('the arm does not unwind to its start pose')
     back[-1] = home
@@ -255,24 +264,46 @@ def cost(runs):
     return sum(p["dur"] for p in mv) + 6 * max(p["limit"] for p in mv)
 
 
+# a clear spot between the sealer and the lockers: the cup rises or drops here, away from both
+CLEAR = (np.array([0.30, -0.30, cell.STATIONS["seal"][2] + cell.CUP_H / 2 + 0.012]), np.array([1.0, -1.0, 0]) / np.sqrt(2))
+SLOTS = range(len(cell.LOCKER_X) * len(cell.LOCKER_Z))
+
+
+def attempt(job):
+    """Plan both drinks to every locker from one start pose. Returns (cost or None, reason, plan)."""
+    global FLIP
+    FLIP, home = job; full = {}
+    try:
+        for kind in ("tea", "coffee"):
+            made = make(kind, home); full[kind] = (made, [deliver(made, s, home) for s in SLOTS])
+    except SystemExit as e:
+        return None, str(e), None
+    c = cost([r for made, ends in full.values() for r in [made] + ends])
+    return c, "too close to a joint limit or a machine", {k: {"steps": a.steps, "lock": [e.steps for e in b]} for k, (a, b) in full.items()}
+
+
+def report(name, steps):
+    tot = 0
+    for s in steps:
+        M = [p for p in s["parts"] if p["kind"] == "move"]; mv = sum(p["dur"] for p in M); wt = sum(p["dur"] for p in s["parts"] if p["kind"] == "wait"); tot += mv + wt
+        g = min((p["gap"], p["gapWith"]) for p in M)
+        print(f"{name:16}{s['title']:28} move {mv:5.1f} wait {wt:5.1f} gap {g[0]:4} mm {g[1]:26} speed {max(p['speed'] for p in M):.2f} acc {max(p['acc'] for p in M):.2f} limit {max(p['limit'] for p in M):.2f} tilt {max(p['tilt'] for p in M)}")
+    return tot
+
+
 if __name__ == "__main__":
-    a = np.radians(180); u = np.array([np.cos(a), np.sin(a), 0]); best = None; seen = {}
-    p = np.array([*(u[:2] * (cell.STATIONS["cup"][1] - 0.17)), cell.STATIONS["cup"][2] + cell.CUP_H / 2])
-    for FLIP in (False, True):
-        for home in candidates(p, u):
-            try: runs = [make("tea", 1, home), make("coffee", 4, home)]
-            except SystemExit as e: seen[str(e)] = seen.get(str(e), 0) + 1; continue
-            c = cost(runs)
-            if c is None: seen["too close to a joint limit or a machine"] = seen.get("too close to a joint limit or a machine", 0) + 1; continue
-            if best is None or c < best[0]: best = (c, FLIP, home, runs)
-    print("rejected:", seen)
+    import multiprocessing
+    p, u = cell.station("cup"); start = np.array([*(u[:2] * (cell.STATIONS["cup"][1] - 0.17)), cell.STATIONS["cup"][2] + cell.CUP_H / 2]); jobs = []
+    for FLIP in (False, True): jobs += [(FLIP, h) for h in candidates(start, u)]
+    best = None; seen = {}
+    with multiprocessing.Pool(max(1, multiprocessing.cpu_count() - 2)) as pool:
+        for job, (c, why, plans) in zip(jobs, pool.imap(attempt, jobs)):
+            if c is None: seen[why] = seen.get(why, 0) + 1
+            elif best is None or c < best[0]: best = (c, job, plans)
+    print(len(jobs), "start poses tried, rejected:", seen)
     if best is None: raise SystemExit("no workable plan")
-    _, FLIP, home, runs = best; print("flip", FLIP, "start pose", home.round(2)); out = {}
-    for kind, r in zip(("tea", "coffee"), runs):
-        out[kind] = {"slot": {"tea": 1, "coffee": 4}[kind], "steps": r.steps}; tot = 0
-        for s in r.steps:
-            M = [p for p in s["parts"] if p["kind"] == "move"]; mv = sum(p["dur"] for p in M); wt = sum(p["dur"] for p in s["parts"] if p["kind"] == "wait"); tot += mv + wt
-            g = min((p["gap"], p["gapWith"]) for p in M)
-            print(f"{kind:7}{s['title']:28} move {mv:5.1f} wait {wt:5.1f} gap {g[0]:4} mm {g[1]:26} speed {max(p['speed'] for p in M):.2f} acc {max(p['acc'] for p in M):.2f} limit {max(p['limit'] for p in M):.2f} tilt {max(p['tilt'] for p in M)}")
-        print(kind, "total", round(tot, 1), "s")
+    _, (FLIP, home), out = best; print("flip", FLIP, "start pose", home.round(2))
+    for kind, D in out.items():
+        a = report(kind, D["steps"]); ends = [report(f"{kind} locker {i + 1}", e) for i, e in enumerate(D["lock"])]
+        print(kind, "total", [round(a + e, 1) for e in ends], "s, by locker")
     json.dump(out, open("plan.json", "w"))

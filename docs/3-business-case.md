@@ -29,7 +29,7 @@ All figures are planning estimates in NT$. `model/business_model.py` reproduces 
 
 ## Each cup
 
-NT$55 with 5% sales tax inside, less NT$15 for ingredients, paper cup and lid, and 2% for payment fees. About **NT$36** is left to cover fixed costs.
+NT$55 with 5% sales tax inside, less NT$15 for ingredients, paper cup and lid, and 2% for payment fees. About **NT$36** is left to cover fixed costs. The [draft recipes](9-recipes.md) come to about NT$13 on average, before waste.
 
 ## What the shop simulation shows
 
@@ -39,8 +39,10 @@ One arm at 45 cups an hour, open 8 am to 10 pm, robot bought.
 |---|---|
 | 200 customers a day | 194 served, about NT$76,000 profit a month |
 | 300 customers a day | 280 served, about NT$170,000. The line costs about 13 customers a day |
-| 420 customers a day, three visits | One arm loses about 47 a day to the line. A second arm puts the budget about NT$1 million over and earns slightly less |
+| 420 customers a day, three visits | One arm loses about 47 a day to the line. A second arm puts the budget about NT$1 million over and earns slightly less. It also doesn't fit in the 5-ping [floor plan](7-floor-plan.md) |
 | 200 customers, 10 breakdowns a week at about 2 hours each | 169 served, profit falls to about NT$49,000 |
+
+**These results assume 180 cups per refill.** The machines we picked manage about 80, which cuts the first line to 150 served and about NT$29,000. See [Recipes](9-recipes.md).
 
 ## Left out
 
