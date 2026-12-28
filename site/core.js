@@ -67,7 +67,7 @@ const I = [
   ['rent', 'monthly', 'Rent a month', '每月店租', 1e4, 15e4, 1000, m.rent, money, 'est', 'Ordinary districts run about NT$2,500–5,500 a ping, prime ones NT$6,000–14,000.', '一般地段每坪約 NT$2,500–5,500，精華地段 NT$6,000–14,000。', '3-business-case'],
   ['utilities', 'monthly', 'Power and water', '水電費', 5000, 8e4, 1000, m.utilities, money, 'est', 'Our estimate. Goes up by a fifth if the shop is open 24 hours.', '我們的估計。24 小時營業會增加兩成。', '8-equipment'],
   ['other', 'monthly', 'Internet, insurance, accounts, marketing', '網路、保險、記帳、行銷', 0, 1e5, 1000, m.other, money, 'est', '', ''],
-  ['ingredients', 'cup', 'Ingredients, cup and lid', '原料、紙杯與封膜', 5, 40, 1, m.ingredients, money, 'est', 'The draft recipes average about NT$14.6, so this leaves little for waste and straws.', '配方草稿平均約 NT$14.6，留給耗損與吸管的空間很小。', '9-recipes'],
+  ['ingredients', 'cup', 'Ingredients, cup and lid', '原料、紙杯與封膜', 5, 40, 1, m.ingredients, money, 'est', 'The draft recipes average about NT$14.6. The rest is for waste and straws.', '配方草稿平均約 NT$14.6，其餘留給耗損與吸管。', '9-recipes'],
   ['fee', 'cup', 'Payment fees', '支付手續費', 0, 6, .5, m.payment_fee * 100, pct, 'est', 'LINE Pay lists 3.15%. Cards usually run 2 to 3%.', 'LINE Pay 公告 3.15%，信用卡通常 2 到 3%。', '14-costs'],
   ['tax', 'cup', 'Sales tax inside the price', '售價內含營業稅', 0, 10, 1, m.sales_tax * 100, pct, 'est', '', ''],
   ['budget', 'open', 'Budget', '預算', 1e6, 6e6, 1e5, m.budget, money, 'choice', 'NT$3 million covers everything for one store.', 'NT$300 萬要涵蓋一間店的全部費用。', 'PLAN'],

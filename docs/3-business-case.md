@@ -31,7 +31,7 @@ The three middle lines are added up from [real prices, item by item](14-costs.md
 
 ## Each cup
 
-NT$55 with 5% sales tax inside, less NT$15 for ingredients, paper cup and sealing film, and 3% for payment fees. About **NT$36** is left to cover fixed costs. The [draft recipes](9-recipes.md) come to about NT$14.6 on average, before waste.
+NT$55 with 5% sales tax inside, less NT$16 for ingredients, paper cup and sealing film, and 3% for payment fees. About **NT$35** is left to cover fixed costs. The [draft recipes](9-recipes.md) come to about NT$14.6 on average. The rest is for waste and straws.
 
 ## What the shop simulation shows
 
@@ -39,10 +39,10 @@ One arm at 45 cups an hour, open 8 am to 10 pm, robot bought.
 
 | Situation | Result |
 |---|---|
-| 200 customers a day | 194 served, about NT$69,000 profit a month |
-| 300 customers a day | 266 served, about NT$147,000. The line costs about 12 customers a day, and tea or milk running out about 18 |
-| 420 customers a day, three visits | 350 served, about NT$226,000. One arm loses about 46 a day to the line. A second arm puts the budget about NT$1.2 million over and earns less, because supplies then run out first. It also doesn't fit in the 5-ping [floor plan](7-floor-plan.md) |
-| 200 customers, 10 breakdowns a week at about 2 hours each | 169 served, profit falls to about NT$42,000 |
+| 200 customers a day | 194 served, about NT$63,000 profit a month |
+| 300 customers a day | 266 served, about NT$139,000. The line costs about 12 customers a day, and tea or milk running out about 18 |
+| 420 customers a day, three visits | 350 served, about NT$215,000. One arm loses about 46 a day to the line. A second arm puts the budget about NT$1.2 million over and earns less, because supplies then run out first. It also doesn't fit in the 5-ping [floor plan](7-floor-plan.md) |
+| 200 customers, 10 breakdowns a week at about 2 hours each | 169 served, profit falls to about NT$37,000 |
 
 **Each supply runs out on its own.** One refill makes about 160 cups. Tea and milk run out at about the same time. See [Recipes](9-recipes.md).
 

@@ -14,7 +14,7 @@
 
 "Leaves" is after sales tax and payment fees, before waste.
 
-**The latte costs more because its milk does.** The four prices average NT$55, the price in the business case. At NT$65 an iced latte leaves about as much as a coffee. A hot latte leaves NT$10 less, because it takes 110 ml more milk. I'd keep one price for both, so the menu stays simple.
+**The latte costs more because its milk does.** The four prices average NT$55, the price in the business case. At NT$65 an iced latte leaves about as much as a coffee. A hot latte leaves NT$10 less, because it takes 110 ml more milk. We keep one price for both, so the menu stays simple.
 
 **The risk:** our latte is NT$10 above the convenience stores, and they discount often.
 
@@ -138,10 +138,9 @@ Cups sold a day with 200 customers:
 
 ## Your call
 
-- **Prices:** are NT$45, 60, 50 and 65 right?
+- **Prices:** are NT$45, 60 and 50 right? The latte is settled at NT$65, iced or hot.
 - **Sweetness:** are four levels right, and should half be the usual one for tea?
 - **The 20-minute limit:** is it fair, and do we refund a drink that was thrown away? I'd say no refund, as long as the screen says so before paying.
-- **Hot latte price:** is NT$65 fine, the same as iced? It leaves NT$24 instead of NT$34.
 - **Ordering by phone:** a code on the wall could open the same menu. I'd leave it until after opening, because one screen copes.
 
 ## How sure we are

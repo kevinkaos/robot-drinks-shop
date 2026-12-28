@@ -55,7 +55,7 @@
 | 達明 TM5-900 手臂 | 約 930,000 | [美國參考價](https://robotomated.com/explore/manufacturing/techman-tm5-900) US$28,000，其他來源為 US$25,000 到 32,000 |
 | Franke A600 咖啡機 | 約 480,000 | [美國價格](https://majestycoffee.com/products/franke-a600-fm-ec-superautomatic-coffee-machine)，英美售價 371,000 到 660,000 |
 | Franke 12 公升牛奶冰箱 | 約 190,000 | 5 公升款的美國價格，沒找到 12 公升款 |
-| Hoshizaki DCM-115L 製冰機 | 159,000 | [台灣經銷商](https://www.ocantech.com.tw/goods.php?id=2383) |
+| Hoshizaki 製冰機 | 159,000 | 推桿版，[台灣經銷商](https://www.ocantech.com.tw/goods.php?id=2383) |
 | 益芳 ET-95SN 封口機 | 18,300 | [台灣經銷商](https://xiang-xin.com/product/20240921-2-1/) |
 | 落杯器 | 約 18,000 | 肯亞的[類似機型](https://newmatic.com/product/bt-cup-l90-newmatic-cup-dispenser/)，放不下我們的杯子 |
 | **合計，不含夾爪、軟體、運費與關稅** | **約 1,800,000** | |
@@ -96,5 +96,5 @@
 - **讀過網頁：** 裝潢、點餐螢幕、監視器、收銀軟體、製冰機與封口機。
 - **只在搜尋結果中看到：** 其餘大部分。引用前請先打開連結確認。
 - **國外價格** 以 1 美元兌 NT$33 換算，不含運費、關稅與稅金。
-- **尚未估價：** 警報軟體、Franke 線上服務、製冰機的腳踏開關、機器人能開關的果糖泵浦，以及轉動杯管的馬達。請見[設備](8-equipment.md)。
+- **尚未估價：** 警報軟體、Franke 線上服務、附腳踏開關的按鈕版製冰機、機器人能開關的果糖泵浦，以及轉動杯管的馬達。請見[設備](8-equipment.md)。
 - **要更改價格，** 請編輯 `model/business_model.py` 的清單與本頁，再執行 `node build.mjs`。兩邊不一致時會提醒。

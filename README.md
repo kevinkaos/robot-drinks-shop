@@ -12,10 +12,10 @@ Budget: NT$3 million for one store. Last updated 28 December 2026.
 | Startup cost | NT$2.76 million | NT$1.33 million |
 | Left from NT$3 million | NT$0.24 million | NT$1.67 million |
 | Fixed costs a month | NT$139,000 | NT$191,000 |
-| Break-even | about 130 cups a day | about 178 cups a day |
-| Profit at 200 cups a day | about NT$76,000 a month | about NT$23,000 a month |
+| Break-even | about 133 cups a day | about 183 cups a day |
+| Profit at 200 cups a day | about NT$70,000 a month | about NT$17,000 a month |
 
-These are planning estimates, not quotes. The robot's price has to include its machines: bought one by one, they come to about NT$1.8 million with the arm. See [Costs](docs/14-costs.md). The rental price is a US figure, because no Taiwan price was found. The average bubble tea shop in Taiwan sells about 190 cups a day at the same price. The shop simulation shows lower profit, about NT$69,000 a month if we buy, because it also counts customers lost to breakdowns and long lines.
+These are planning estimates, not quotes. The robot's price has to include its machines: bought one by one, they come to about NT$1.8 million with the arm. See [Costs](docs/14-costs.md). The rental price is a US figure, because no Taiwan price was found. The average bubble tea shop in Taiwan sells about 190 cups a day at the same price. The shop simulation shows lower profit, about NT$63,000 a month if we buy, because it also counts customers lost to breakdowns and long lines.
 
 ## See it
 

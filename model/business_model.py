@@ -31,7 +31,7 @@ ITEMS = [
 ]
 _sum = lambda line: sum(i[2] for i in ITEMS if i[0] == line)
 PLAN = {
-    "price": 55, "ingredients": 15, "sales_tax": 0.05, "payment_fee": 0.03,
+    "price": 55, "ingredients": 16, "sales_tax": 0.05, "payment_fee": 0.03,
     "rent": 35_000, "utilities": 20_000, "other": 25_000,       # other: internet, insurance, accounts, marketing
     "robot_buy": 1_300_000, "robot_service": 30_000,            # bought: price delivered and installed, monthly service
     "robot_rent": 82_500,                                       # rented: US$2,500 a month at about NT$33, service included

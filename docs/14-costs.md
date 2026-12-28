@@ -55,7 +55,7 @@ Every item the shop needs besides the robot, with a price and how we know it. Ch
 | Techman TM5-900 arm | About 930,000 | [US guide price](https://robotomated.com/explore/manufacturing/techman-tm5-900) of US$28,000. Others say US$25,000 to 32,000 |
 | Franke A600 coffee machine | About 480,000 | [US price](https://majestycoffee.com/products/franke-a600-fm-ec-superautomatic-coffee-machine). UK and US range 371,000 to 660,000 |
 | Franke 12-litre milk fridge | About 190,000 | US price of the 5-litre one. The 12-litre one wasn't found |
-| Hoshizaki DCM-115L ice machine | 159,000 | [Taiwan dealer](https://www.ocantech.com.tw/goods.php?id=2383) |
+| Hoshizaki ice machine | 159,000 | Lever version, [Taiwan dealer](https://www.ocantech.com.tw/goods.php?id=2383) |
 | Yi Fang ET-95SN sealer | 18,300 | [Taiwan dealer](https://xiang-xin.com/product/20240921-2-1/) |
 | Cup dropper | About 18,000 | [A similar model](https://newmatic.com/product/bt-cup-l90-newmatic-cup-dispenser/) in Kenya. It doesn't take our cup |
 | **Total before gripper, software, shipping and duty** | **About 1,800,000** | |
@@ -96,5 +96,5 @@ Payment fees: LINE Pay lists [3.15% with tax](https://amaygo.com/blog/line-pay-m
 - **Read on the page:** fit-out, order screens, cameras, till software, the ice machine and the sealer.
 - **Seen only in search results:** most of the rest. Open the link before quoting one.
 - **Foreign prices** were converted at NT$33 to the dollar and leave out shipping, duty and tax.
-- **Not priced yet:** the software for the alerts, Franke's online service, the foot switch for the ice machine, a sugar pump the robot can switch, and a motor to turn the cup tubes. See [Equipment](8-equipment.md).
+- **Not priced yet:** the software for the alerts, Franke's online service, the button version of the ice machine with its foot switch, a sugar pump the robot can switch, and a motor to turn the cup tubes. See [Equipment](8-equipment.md).
 - **To change a price,** edit the list in `model/business_model.py` and this page, then run `node build.mjs`. It warns if the two don't match.

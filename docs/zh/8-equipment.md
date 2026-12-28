@@ -8,7 +8,7 @@
 |---|---|---|---|
 | 移動杯子（機械手臂） | 達明 TM5-900 | 臂展 900 mm，可舉 4 公斤，重 22.6 公斤 | [規格表](https://Kingbarcode.com/specsheet/TM5_Datasheet.pdf) |
 | 落杯 | Componenti Vending 674，上方四支杯管，每支 60 個 | 192 × 220 × 102 mm。杯管 250 × 250 × 600 mm，為我們的估計 | [規格表](http://compo.it/wp-content/uploads/2020/12/212-4de4f7d050125.pdf)、[四管咖啡亭](https://www.expoccino.com/product/new-generation-robotic-cafe-xbot-cafe/) |
-| 冰塊 | Hoshizaki DCM-115L | 350 × 585 × 815 mm | [原廠](https://www.hoshizaki.co.jp/p/dcm/dcm-115l.html)、[台灣經銷商](https://www.ocantech.com.tw/goods.php?id=2383) |
+| 冰塊 | Hoshizaki DCM-115L-P（按鈕版），附腳踏開關 | 350 × 585 × 815 mm | [原廠](https://www.hoshizaki.co.jp/p/dcm/dcm-115l-p.html)、[台灣的推桿版](https://www.ocantech.com.tw/goods.php?id=2383) |
 | 咖啡與冰或熱牛奶 | Franke A600 FM EC，雙豆槽 | 340 × 600 × 750 mm | [規格表](https://www.franke.com/content/dam/franke/us/en/coffee-systems/documents/spec-sheets/A600%20Spec%20Sheet.pdf) |
 | 牛奶冰箱，位於咖啡機下方 | Franke SU12 EC，12 公升 | 340 × 475 × 540 mm | [型錄](https://cdn.shopify.com/s/files/1/0054/4551/7376/files/FRANKE_A600_Brochure_EN-590.0000.099_07-2018_low.pdf) |
 | 有龍頭的紅茶冰箱 | Kegco ICHK-15-SS，一桶 19 公升 | 378 × 600 × 866 mm | [零售商](https://www.beveragefactory.com/coffee/iced-coffee-kegerators/kegco-ichk-15-ss-commercial-outdoor-dispenser.html)，僅透過搜尋結果閱讀 |
@@ -48,7 +48,7 @@
 
 | 卡關 | 為什麼重要 | 在哪裡解決 |
 |---|---|---|
-| **製冰機、果糖機與紅茶龍頭無法接收機器人的指令** | 它們是給人手操作的。咖啡機與落杯器可以控制，封口機會自己啟動。 | 請見下方「能接收機器人的指令嗎？」 |
+| **製冰機、果糖機與紅茶龍頭不是為機器人設計的** | 它們是給人手操作的。我們選了可用開關啟動的製冰機，但還不確定台灣能否訂購。咖啡機與落杯器可以控制，封口機會自己啟動。 | 請見下方「能接收機器人的指令嗎？」 |
 | **把杯子交給封口機** | 手臂從側面夾住杯子。許多封口機用杯環固定，可能會擋到夾爪。 | [供應商需求說明](15-supplier-brief.md) |
 | **牛奶過夜** | Franke 手冊要求不要把牛奶留在機器裡，但打烊時店裡沒有人。 | [店面營運](11-running-the-shop.md)，詢問 Franke |
 | **牛奶冰箱佔滿整個櫃子** | 它和上方的咖啡機一樣寬。Franke 圖面顯示放在機器旁邊。 | 詢問 Franke 能否放在下方 |
@@ -61,7 +61,7 @@
 
 | 機器 | 價格 |
 |---|---|
-| Hoshizaki DCM-115L 製冰機 | [NT$159,000](https://www.ocantech.com.tw/goods.php?id=2383) |
+| Hoshizaki 製冰機 | 推桿版 [NT$159,000](https://www.ocantech.com.tw/goods.php?id=2383)，我們選的版本尚未找到價格 |
 | 益芳 ET-95SN 封口機 | [NT$18,300 到 27,600](https://xiang-xin.com/product/20240921-2-1/)，依版本而異 |
 | 果糖機 | [NT$9,000](https://tw.bid.yahoo.com/item/101045950113/index.md)，近全新二手 |
 | 機械手臂 | 約 NT$930,000，[美國參考價](https://robotomated.com/explore/manufacturing/techman-tm5-900) US$28,000 |
@@ -80,15 +80,16 @@
 | 機械手臂 | **能** | 有 [16 個輸入與 16 個輸出，24 V](https://Kingbarcode.com/specsheet/TM5_Datasheet.pdf)，可以開關其他機器 | 用它當控制器 |
 | 咖啡機（含牛奶） | **能，但需要 Franke 開放權限** | [手冊第 78 頁](https://www.gaasbeek.nl/assets/files/franke-a600-gebruikershandleiding-en.pdf)說明可由其他公司的 App 選擇並啟動飲料。Franke 的[遠端連線需申請](https://www.franke.com/content/dam/franke/language-masters/en/coffee-systems/documents/terms-and-conditions/international/digital-services/franke_cs_data_information_notice_global_en_2026.pdf.coredownload.pdf)。有一家[機器人咖啡店廠商](https://vendinglab.tech/xbot-robotic-cafe/)使用這個機型 | 向 Franke 的[台灣代理商](https://cica.com.tw/franke-taiwan-since-1996/)申請權限，並詢問斷網時能否運作 |
 | 落杯器 | **能，直接接線** | 它是單純的 [24 V 零件](http://compo.it/wp-content/uploads/2020/12/212-4de4f7d050125.pdf)，並以微動開關偵測落杯 | 接到手臂。轉動四支杯管需要另一顆馬達，尚未選定 |
-| 製冰機 | **不能** | 我們的機型只有推桿。[按鈕版](https://www.hoshizaki.co.jp/p/dcm/dcm-115l-p.html)尺寸相同，並可[在出廠時加裝腳踏開關](https://www.hoshizaki.co.jp/p/dcm/detail1.html) | 改訂按鈕版，用機器人取代腳踏開關 |
+| 製冰機 | **能，需附腳踏開關** | 我們選用[按鈕版](https://www.hoshizaki.co.jp/p/dcm/dcm-115l-p.html)，尺寸與推桿版相同，並可[在出廠時加裝腳踏開關](https://www.hoshizaki.co.jp/p/dcm/detail1.html) | 請經銷商連同開關一起訂購，再用機器人取代腳踏 |
 | 果糖機 | **不能** | 有 16 個按鍵。[電路圖（第 12 頁）](https://omcan.com/instruction_manual/44645_fructosedispenser)畫了一個外部開關輸入，但手冊沒有說明 | 詢問該輸入的用途，或改用機器人能開關的小型泵浦 |
 | 紅茶冰箱龍頭 | **不能** | 查不到資料，是手動龍頭 | 加裝[費用](14-costs.md)中已列的電動閥 |
 | 封口機 | **不能，但會自己啟動** | [自動模式](https://www.freser.com/upload_doc/53082099c9b6c-2.pdf)感應到杯子就會封口。查不到「完成」訊號 | 放下杯子、等待，再用感測器確認 |
 | 煮茶機 | **不能** | [產品頁](http://www.great-idea.com.tw/index.php/ge300.html)只列出觸控螢幕與 USB | 不用處理，由維護人員操作 |
 | 取餐櫃與點餐螢幕 | **不能** | 尚未選定機型 | 只選機器人能控制的機型 |
 
-- **腳踏開關的做法是我們的想法。** Hoshizaki 沒有提到機器人，而我們找到的台灣店家[只列出推桿版](https://www.xiangzheng.com.tw/product-1482.html)，另一版能否訂購要問經銷商。
+- **腳踏開關的做法是我們的想法。** Hoshizaki 沒有提到機器人，而我們找到的台灣店家[只列出推桿版](https://www.xiangzheng.com.tw/product-1482.html)，我們選的版本能否訂購要問經銷商。**確認之前不要買推桿版：** 開關無法事後加裝。
 - **三種冰量需要另外安排。** [同系列機型](https://hoshizaki.com.hk/wp-content/uploads/2025/04/DCM-120LS-HC_User-Manual.pdf)每按一次給一份設定好的量，範圍 20 到 990 g。設為 40 g 時，按兩次、四次或五次分別是 80、160 或 200 g。這可能超過我們預留的 4 秒。
+- **製冰機的備案：** 使用推桿版，由手臂拿杯子去推。這需要新的手臂動作。
 - **如果 Franke 不同意，** Thermoplan 的咖啡機有[專為機器人設計的連線](https://www.thermoplan.ch/en/products/digital-solutions/api-coffee-machines)，不需要雲端。但要重新檢查尺寸並重新規劃手臂動作。
 
 ## 我們有多確定
@@ -96,6 +97,7 @@
 - **外觀尺寸** 來自原廠，紅茶冰箱除外。
 - **杯子的位置** 在咖啡機、製冰機與落杯器上是依原廠圖面量測。紅茶龍頭與封口機托盤則是我們的猜測。
 - **每杯冰量** 在[配方草稿](9-recipes.md)中是 150 克，冰黑咖啡是 200 克，熱咖啡不加冰。
+- **出冰口位置** 是依推桿版量測。最後規劃手臂動作前，要再核對按鈕版的圖面。
 - **咖啡機的杯子位置** 取自較小的 A400，兩者寬度與深度相同。
 - **每日上限：** Franke 建議 A600 [每天最多 150 杯](https://www.franke.com/content/dam/franke/us/en/coffee-systems/documents/spec-sheets/A600%20Spec%20Sheet.pdf)。每天 200 位顧客時約要做 97 杯咖啡，另外還要替茶加牛奶。
 

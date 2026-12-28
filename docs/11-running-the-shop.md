@@ -65,7 +65,7 @@ Tea leaves the brewer at about 95°C and has to go into the fridge cold. The tea
 
 **What happens in the 12 minutes:** change the keg 2, milk 2, cups 2, beans and grounds 2, empty the return bin 1, wipe the trays, tap and lockers 3.
 
-- **If the stop took 30 minutes instead,** we'd lose about 4 more customers a day. If brewing stopped the robot for the full 75, about 12 more, and roughly NT$13,000 a month.
+- **If the stop took 30 minutes instead,** we'd lose about 4 more customers a day. If brewing stopped the robot for the full 75, about 12 more, and roughly NT$12,000 a month.
 - **At 200 customers one afternoon batch almost covers the evening:** about 74 cups needed, 79 made. We plan on two until we know real sales.
 
 ## Less often
@@ -99,9 +99,9 @@ Tea leaves the brewer at about 95°C and has to go into the fridge cold. The tea
 | Power or internet fails | A service outside the shop expects a signal every minute, and alerts you when it stops | Needs our own software |
 
 - **How it reaches you:** a LINE message from the shop's own account. LINE's free plan covers [200 messages a month](https://tw.linebiz.com/column/LINEOA-2026-Price-Plan/), and each message counts once for every person who gets it. LINE Notify, the old free tool, has closed.
-- **If nobody answers in 5 minutes,** the system phones you, then a second person. Someone has to be that second person.
+- **If nobody answers in 5 minutes,** the system phones you, then a second person. We haven't decided who that is.
 - **How often:** about four a week at 200 customers, by our simulation. Three are the robot stopping. That uses our guess of three breakdowns a week.
-- **What it is worth:** we assume a breakdown is fixed in 45 minutes. If nobody knew and it took 4 hours, we'd lose about NT$8,000 a month.
+- **What it is worth:** we assume a breakdown is fixed in 45 minutes. If nobody knew and it took 4 hours, we'd lose about NT$7,000 a month.
 
 ## When something jams
 
@@ -127,6 +127,7 @@ The first question is always whether it can be fixed from a phone.
 ## Still to settle
 
 - **Who builds the alerts.** The robot supplier may already have them, so the [supplier brief](15-supplier-brief.md) asks. Whatever is missing needs a small program of our own.
+- **Who gets the second call.** Someone has to answer when you can't.
 - **Milk overnight.** Franke's manual says not to leave milk in the machine overnight, but nobody is there at closing time. Options: fill only about 6 litres in the afternoon and throw away what is left each morning, or pay for a short closing visit, about NT$3,750 a month for 30 minutes. I'd ask Franke before choosing.
 - **Working behind the machines while the robot moves.** The technician stands outside the arm's half circle, but opening a machine could reach into it. The supplier has to confirm this is safe.
 - **How long the tea may be kept.** A brewer maker says [12 hours](https://resource.bunn.com/library/pdf/preparation_of_tea_brochure.pdf). We found no official Taiwan limit, so it is on the list of [questions for the health department](13-permits.md).

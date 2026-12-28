@@ -57,9 +57,9 @@ Counting the ice, that is 1 g of leaf for every 40 ml of water. One keg serves b
 | Coffee, hot | NT$9.0 | | | NT$2.1 | **NT$11** |
 | Coffee with milk, hot | NT$9.0 | NT$25.2 | | NT$2.1 | **NT$36** |
 
-**The average is about NT$14.6**, with our guesses for ice and hot coffee. It would be NT$13 if everyone took regular ice. The business case uses NT$15, so only NT$0.4 is left for waste and straws. NT$16 would be safer, and would cut profit at 200 customers by about NT$6,000 a month. We haven't changed it yet.
+**The average is about NT$14.6**, with our guesses for ice and hot coffee. It would be NT$13 if everyone took regular ice. The business case uses NT$16, which leaves NT$1.4 a cup for waste and straws.
 
-Coffee with milk costs more than twice as much to make as any other drink. So the draft menu charges NT$65 for it. At NT$55 for everything, a day of nothing but iced lattes would cut profit at 200 customers from about NT$69,000 to about NT$5,000 a month.
+Coffee with milk costs more than twice as much to make as any other drink. So the draft menu charges NT$65 for it. At NT$55 for everything, a day of nothing but iced lattes would cut profit at 200 customers from about NT$63,000 to about NT$5,000 a month, before any waste.
 
 ## How long one refill lasts
 
@@ -81,12 +81,12 @@ What that means with the robot bought:
 
 | Situation | Cups sold | Profit a month |
 |---|---|---|
-| 200 customers, two visits | 194 | about NT$69,000 |
-| 200 customers, one visit | 165 | about NT$50,000 |
-| 200 customers, three visits | 193 | about NT$57,000 |
-| 300 customers, two visits | 266 | about NT$147,000 |
-| 300 customers, with twice the tea | 273 | about NT$154,000 |
-| 300 customers, with twice the tea and milk | 282 | about NT$164,000 |
+| 200 customers, two visits | 194 | about NT$63,000 |
+| 200 customers, one visit | 165 | about NT$45,000 |
+| 200 customers, three visits | 193 | about NT$51,000 |
+| 300 customers, two visits | 266 | about NT$139,000 |
+| 300 customers, with twice the tea | 273 | about NT$146,000 |
+| 300 customers, with twice the tea and milk | 282 | about NT$156,000 |
 
 **Two visits are right for 200 customers.** At 300, twice the tea and milk is worth about NT$17,000 a month, more than a third visit.
 
